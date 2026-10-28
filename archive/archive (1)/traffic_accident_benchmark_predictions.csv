@@ -1,0 +1,2 @@
+Event ID,Timestamp (s),Frame,Top Predicted Class,Confidence,Bounding Box,Inference Mode,Status
+ACC-2026-001,2.43,73,Vehicle Collision,93.2%,"[0.382, 0.45, 0.695, 0.778]",Zero-Shot (No Supervision),CONFIRMED

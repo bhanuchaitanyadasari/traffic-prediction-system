@@ -1,0 +1,472 @@
+/* ==========================================================================
+   SmartTraffic AI — Traffic Level Classification Stylesheet
+   Dedicated scoped styles for Feature 2: Traffic Level Classification
+   ========================================================================== */
+
+#classification-section {
+    scroll-margin-top: 85px;
+}
+
+.tc-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem;
+    color: var(--text-main);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.tc-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* Header Banner */
+.tc-header-banner {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 60%, #f0fdf4 100%);
+    border: 1px solid #a7f3d0;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    color: #065f46;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 18px -2px rgba(16, 185, 129, 0.15);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.tc-header-banner .tc-banner-title {
+    color: #064e3b;
+    font-weight: 800;
+}
+
+.tc-header-banner .tc-banner-desc {
+    color: #065f46;
+}
+
+.tc-header-banner .tc-banner-badge {
+    background: #ffffff;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+[data-theme="dark"] .tc-header-banner {
+    background: linear-gradient(135deg, #064e3b 0%, #0f172a 60%, #1e1b4b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    box-shadow: 0 8px 24px -4px rgba(6, 78, 59, 0.35);
+}
+
+[data-theme="dark"] .tc-header-banner .tc-banner-title {
+    color: #ecfdf5;
+}
+
+[data-theme="dark"] .tc-header-banner .tc-banner-desc {
+    color: #a7f3d0;
+}
+
+[data-theme="dark"] .tc-header-banner .tc-banner-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: #a7f3d0;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.tc-badge-feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--traffic-green);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+[data-theme="dark"] .tc-badge-feature {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #a7f3d0;
+}
+
+/* Category Pills & Indicators */
+.tc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.tc-pill.low, .tc-indicator.green {
+    background: var(--traffic-green-light);
+    color: var(--traffic-green);
+    border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.tc-pill.moderate, .tc-indicator.amber {
+    background: var(--traffic-yellow-light);
+    color: var(--traffic-yellow);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.tc-pill.high, .tc-indicator.red {
+    background: var(--traffic-red-light);
+    color: var(--traffic-red);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+/* Large Classification Result Box */
+.tc-result-box {
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.tc-result-box.green {
+    background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%);
+    border-color: #10b981;
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2);
+}
+
+[data-theme="dark"] .tc-result-box.green {
+    background: linear-gradient(180deg, rgba(22, 163, 74, 0.2) 0%, #172033 100%);
+    border-color: #4ade80;
+    box-shadow: 0 10px 25px -5px rgba(74, 222, 128, 0.2);
+}
+
+.tc-result-box.amber {
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    border-color: #f59e0b;
+    box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.2);
+}
+
+[data-theme="dark"] .tc-result-box.amber {
+    background: linear-gradient(180deg, rgba(217, 119, 6, 0.2) 0%, #172033 100%);
+    border-color: #fbbf24;
+    box-shadow: 0 10px 25px -5px rgba(251, 191, 36, 0.2);
+}
+
+.tc-result-box.red {
+    background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
+    border-color: #ef4444;
+    box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.2);
+}
+
+[data-theme="dark"] .tc-result-box.red {
+    background: linear-gradient(180deg, rgba(220, 38, 38, 0.2) 0%, #172033 100%);
+    border-color: #f87171;
+    box-shadow: 0 10px 25px -5px rgba(248, 113, 113, 0.25);
+}
+
+.tc-result-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    transition: all 0.3s ease;
+}
+
+.tc-result-box.green .tc-result-icon { background: #15803d; color: #ffffff; box-shadow: 0 0 20px rgba(22, 163, 74, 0.4); }
+.tc-result-box.amber .tc-result-icon { background: #d97706; color: #ffffff; box-shadow: 0 0 20px rgba(217, 119, 6, 0.4); }
+.tc-result-box.red .tc-result-icon { background: #dc2626; color: #ffffff; box-shadow: 0 0 20px rgba(220, 38, 38, 0.45); }
+
+.tc-result-badge {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    padding: 0.4rem 1.4rem;
+    border-radius: 9999px;
+    margin-bottom: 0.75rem;
+}
+
+.tc-result-box.green .tc-result-badge {
+    background: #15803d;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tc-result-box.green .tc-result-badge {
+    background: rgba(22, 163, 74, 0.25);
+    color: #86efac;
+    border: 2px solid #4ade80;
+}
+
+.tc-result-box.amber .tc-result-badge {
+    background: #d97706;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tc-result-box.amber .tc-result-badge {
+    background: rgba(217, 119, 6, 0.25);
+    color: #fde68a;
+    border: 2px solid #fbbf24;
+}
+
+.tc-result-box.red .tc-result-badge {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .tc-result-box.red .tc-result-badge {
+    background: rgba(220, 38, 38, 0.28);
+    color: #fca5a5;
+    border: 2px solid #f87171;
+}
+
+/* Result Rule Box & Pre-Trained ML Box */
+.tc-result-rule-box {
+    background: var(--surface-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary);
+    border-radius: 12px;
+}
+
+.tc-rule-code {
+    background: var(--surface-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.85em;
+}
+
+.tc-ml-card {
+    background: var(--surface-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary);
+    border-radius: 12px;
+}
+
+.tc-conf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.tc-conf-badge.conf-low {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+[data-theme="dark"] .tc-conf-badge.conf-low {
+    background: rgba(34, 197, 94, 0.18);
+    color: #86efac;
+    border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.tc-conf-badge.conf-mod {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+[data-theme="dark"] .tc-conf-badge.conf-mod {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fde68a;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.tc-conf-badge.conf-high {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+[data-theme="dark"] .tc-conf-badge.conf-high {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.tc-rules-criteria-box {
+    background: var(--surface-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary);
+    border-radius: 12px;
+}
+
+/* Filter Toolbar */
+.tc-filter-toolbar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.tc-filter-toolbar .form-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.tc-filter-toolbar .form-select {
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--input-border);
+    padding: 0.5rem 0.85rem;
+}
+
+.tc-filter-toolbar .form-select:focus {
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+/* Category Stat Cards */
+.tc-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
+}
+
+.tc-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.tc-stat-val {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.tc-stat-pct {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-left: 0.35rem;
+}
+
+/* Chart Canvas Container */
+.tc-chart-box {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* Preset Buttons */
+.tc-preset-btn {
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    transition: all 0.2s ease;
+}
+
+/* Form Styles */
+.tc-form-card {
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.tc-form-card .form-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.tc-form-card .form-control,
+.tc-form-card .form-select {
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--input-border);
+}
+
+.tc-form-card .form-control:focus,
+.tc-form-card .form-select:focus {
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+/* Observation Table */
+.tc-table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.tc-table {
+    margin-bottom: 0;
+    font-size: 0.88rem;
+}
+
+.tc-table thead th {
+    background: var(--table-header-bg);
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tc-table tbody td {
+    padding: 0.8rem 1rem;
+    vertical-align: middle;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color-subtle);
+}
+
+.tc-table tbody tr:hover {
+    background: var(--table-hover);
+}
+
+/* Validation Alert Banner */
+.tc-alert-box {
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    display: none;
+    margin-bottom: 1rem;
+}
+
+.tc-alert-box.danger {
+    background: var(--traffic-red-light);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    color: var(--traffic-red);
+}
+
+.tc-alert-box.warning {
+    background: var(--traffic-yellow-light);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+    color: var(--traffic-yellow);
+}

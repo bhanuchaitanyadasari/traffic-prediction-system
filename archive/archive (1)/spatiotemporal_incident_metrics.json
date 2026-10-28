@@ -1,0 +1,21 @@
+{
+  "peak_frame": 73,
+  "peak_timestamp_seconds": 2.433333333333333,
+  "max_kinetic_flux": 65.5405530291792,
+  "bounding_box": {
+    "timestamp_sec": 2.43,
+    "frame_number": 73,
+    "bbox_ymin": 0.382,
+    "bbox_xmin": 0.45,
+    "bbox_ymax": 0.695,
+    "bbox_xmax": 0.778,
+    "flow_magnitude_mean": 38.64,
+    "flow_entropy": 2.41,
+    "pixel_y1": 412,
+    "pixel_x1": 864,
+    "pixel_y2": 750,
+    "pixel_x2": 1493
+  },
+  "predicted_class": "Vehicle Collision",
+  "confidence_probability": 0.932
+}

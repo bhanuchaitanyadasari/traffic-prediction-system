@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTraffic AI — AI-Powered Traffic Prediction & Intelligence</title>
+    <meta name="description" content="Commercial-grade AI-Based Traffic Prediction, Analytics, and Smart Route Optimization Platform.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/junction_analysis.css">
+    <link rel="stylesheet" href="css/traffic_classification.css">
+    <link rel="stylesheet" href="css/vehicle_breakdown.css">
+
+    <!-- Theme Init Script (FOUC Prevention) -->
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('smarttraffic_theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-bs-theme', theme);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+                document.documentElement.setAttribute('data-bs-theme', 'light');
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Main Wrapper with Sidebar and Content -->
+    <div class="app-wrapper">
+        
+        <!-- SIDEBAR -->
+        <aside class="app-sidebar" id="appSidebar">
+            <!-- Sidebar Brand Header -->
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="logo-icon-wrap">
+                        <i class="bi bi-cpu-fill"></i>
+                        <span class="pulse-ring"></span>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">SmartTraffic <span class="brand-accent">AI</span></span>
+                        <span class="brand-subtitle">Traffic Intelligence Platform</span>
+                    </div>
+                </div>
+                <button class="btn-close-sidebar d-lg-none" id="closeSidebarBtn" aria-label="Close Sidebar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-nav="dashboard">
+                            <i class="bi bi-grid-1x2-fill nav-icon"></i>
+                            <span>Dashboard</span>
+                            <span class="nav-badge">Live</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#prediction-section" class="nav-link" data-nav="prediction">
+                            <i class="bi bi-magic nav-icon"></i>
+                            <span>Traffic Prediction</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#classification-section" class="nav-link" data-nav="classification">
+                            <i class="bi bi-tags-fill nav-icon"></i>
+                            <span>Traffic Classification</span>
+                            <span class="nav-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">New</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#analytics-section" class="nav-link" data-nav="analytics">
+                            <i class="bi bi-graph-up-arrow nav-icon"></i>
+                            <span>Traffic Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#junction-analysis-section" class="nav-link" data-nav="junction-analysis">
+                            <i class="bi bi-diagram-3-fill nav-icon"></i>
+                            <span>Junction Analysis</span>
+                            <span class="nav-badge" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">New</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#vehicle-breakdown-section" class="nav-link" data-nav="vehicle-breakdown">
+                            <i class="bi bi-truck-front-fill nav-icon"></i>
+                            <span>Vehicle Breakdown</span>
+                            <span class="nav-badge" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">New</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#live-overview-section" class="nav-link" data-nav="overview">
+                            <i class="bi bi-broadcast-pin nav-icon"></i>
+                            <span>Live Road Status</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#map-section" class="nav-link" data-nav="map">
+                            <i class="bi bi-map-fill nav-icon"></i>
+                            <span>Traffic Map</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#alerts-section" class="nav-link" data-nav="alerts">
+                            <i class="bi bi-exclamation-triangle-fill nav-icon"></i>
+                            <span>Congestion Alerts</span>
+                            <span class="badge bg-danger rounded-pill ms-auto" id="sidebarAlertCount">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#routes-section" class="nav-link" data-nav="routes">
+                            <i class="bi bi-signpost-split-fill nav-icon"></i>
+                            <span>Route Recommendation</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#historical-section" class="nav-link" data-nav="historical">
+                            <i class="bi bi-clock-history nav-icon"></i>
+                            <span>Historical Data</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settingsModal" class="nav-link" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                            <i class="bi bi-gear-fill nav-icon"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Sidebar Bottom Footer Banner -->
+            <div class="sidebar-footer">
+                <div class="footer-card">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <i class="bi bi-shield-check text-success"></i>
+                        <span class="footer-badge-title">AI Traffic Intelligence</span>
+                    </div>
+                    <p class="footer-tagline mb-0">Predict &bull; Analyze &bull; Optimize</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sidebar Backdrop for Mobile -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="app-main">
+            
+            <!-- TOP NAVBAR -->
+            <header class="app-topbar sticky-top">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="d-flex align-items-center justify-content-between py-2">
+                        
+                        <!-- Left: Sidebar Toggle & Page Title -->
+                        <div class="d-flex align-items-center gap-3">
+                            <button class="btn btn-icon sidebar-toggle d-lg-none" id="openSidebarBtn" aria-label="Toggle Navigation">
+                                <i class="bi bi-list fs-4"></i>
+                            </button>
+                            <div>
+                                <h1 class="topbar-title mb-0">Traffic Prediction Dashboard</h1>
+                                <span class="topbar-subtitle d-none d-md-inline text-muted">Intelligent urban mobility monitoring & forecasting</span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Search, Status, Notifications & Profile -->
+                        <div class="d-flex align-items-center gap-2 gap-md-3">
+                            
+                            <!-- Search Bar -->
+                            <div class="search-box d-none d-sm-block">
+                                <i class="bi bi-search search-icon"></i>
+                                <input type="text" class="form-control form-control-sm search-input" id="globalSearchInput" placeholder="Search road, sector...">
+                            </div>
+
+                            <!-- System Status Indicator -->
+                            <div class="status-indicator-pill d-none d-md-flex align-items-center gap-2">
+                                <span class="status-dot"></span>
+                                <span class="status-label">System Online</span>
+                            </div>
+
+                            <!-- Notification Dropdown -->
+                            <div class="dropdown">
+                                <button class="btn btn-icon position-relative" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-bell-fill fs-5 text-secondary"></i>
+                                    <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle notification-pulse"></span>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-end shadow-lg notification-dropdown-menu p-2" aria-labelledby="notificationDropdown">
+                                    <div class="d-flex align-items-center justify-content-between px-2 py-1 border-bottom">
+                                        <span class="fw-bold fs-6">Live Alerts</span>
+                                        <span class="badge bg-primary-subtle text-primary">3 New</span>
+                                    </div>
+                                    <div class="notification-items-list mt-2">
+                                        <a href="#alerts-section" class="dropdown-item d-flex gap-2 p-2 rounded-2">
+                                            <i class="bi bi-exclamation-octagon-fill text-danger fs-5"></i>
+                                            <div>
+                                                <div class="fw-semibold small">Heavy Congestion on Anna Salai</div>
+                                                <div class="text-muted smaller">5 minutes ago</div>
+                                            </div>
+                                        </a>
+                                        <a href="#alerts-section" class="dropdown-item d-flex gap-2 p-2 rounded-2">
+                                            <i class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>
+                                            <div>
+                                                <div class="fw-semibold small">Traffic Surge near OMR Corridor</div>
+                                                <div class="text-muted smaller">12 minutes ago</div>
+                                            </div>
+                                        </a>
+                                        <a href="#alerts-section" class="dropdown-item d-flex gap-2 p-2 rounded-2">
+                                            <i class="bi bi-info-circle-fill text-info fs-5"></i>
+                                            <div>
+                                                <div class="fw-semibold small">ECR Highway Flow Normal</div>
+                                                <div class="text-muted smaller">25 minutes ago</div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="border-top pt-2 mt-1 text-center">
+                                        <a href="#alerts-section" class="smaller fw-bold text-primary text-decoration-none">View All Alerts</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Global Theme Switcher -->
+                            <div class="theme-switcher-wrapper">
+                                <button class="theme-toggle-btn" 
+                                        id="themeToggleBtn" 
+                                        type="button" 
+                                        aria-label="Switch to dark mode" 
+                                        title="Switch to dark mode"
+                                        role="switch"
+                                        aria-checked="false">
+                                    <span class="theme-track">
+                                        <span class="theme-thumb"></span>
+                                        <span class="theme-option light-opt" aria-hidden="true">
+                                            <i class="bi bi-sun-fill"></i>
+                                        </span>
+                                        <span class="theme-option dark-opt" aria-hidden="true">
+                                            <i class="bi bi-moon-stars-fill"></i>
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- User Profile Section -->
+                            <div class="dropdown">
+                                <button class="btn profile-button d-flex align-items-center gap-2 p-1 pe-2" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="avatar-circle">
+                                        <span>ST</span>
+                                    </div>
+                                    <div class="d-none d-lg-block text-start">
+                                        <div class="fw-bold small user-name">Traffic Control</div>
+                                        <div class="text-muted smaller">Lead Analyst</div>
+                                    </div>
+                                    <i class="bi bi-chevron-down smaller text-muted d-none d-lg-inline"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                    <li><h6 class="dropdown-header">Operator Session</h6></li>
+                                    <li><a class="dropdown-item" href="#profile" data-bs-toggle="modal" data-bs-target="#profileModal"><i class="bi bi-person me-2"></i>Operator Profile</a></li>
+                                    <li><a class="dropdown-item" href="#settings" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-sliders me-2"></i>Model Parameters</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="resetDashboardDemo()"><i class="bi bi-arrow-counterclockwise me-2"></i>Reset Demo State</a></li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DASHBOARD BODY CONTAINER -->
+            <div class="dashboard-content container-fluid px-3 px-lg-4 py-4" id="dashboard">
+                
+                <!-- DASHBOARD HEADER / GREETING SECTION -->
+                <div class="dashboard-header-banner mb-4">
+                    <div class="row align-items-center g-3">
+                        <div class="col-lg-7">
+                            <div class="greeting-badge mb-2">
+                                <i class="bi bi-stars text-primary"></i>
+                                <span>AI Traffic Prediction Core v2.4</span>
+                            </div>
+                            <h2 class="dashboard-greeting fw-bold mb-1" id="greetingText">Good Morning 👋</h2>
+                            <p class="greeting-subtext text-muted mb-0">Predict traffic conditions before congestion happens.</p>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="d-flex flex-column flex-sm-row justify-content-lg-end align-items-sm-center gap-3">
+                                <!-- Location Selector -->
+                                <div class="location-select-wrap">
+                                    <label class="form-label smaller fw-bold text-muted mb-1 d-block"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Active City</label>
+                                    <select class="form-select select-custom" id="citySelector">
+                                        <option value="Chennai" selected>📍 Chennai</option>
+                                        <option value="Bangalore">📍 Bangalore</option>
+                                        <option value="Hyderabad">📍 Hyderabad</option>
+                                        <option value="Coimbatore">📍 Coimbatore</option>
+                                        <option value="Madurai">📍 Madurai</option>
+                                    </select>
+                                </div>
+                                <!-- Current Date Display -->
+                                <div class="date-display-badge">
+                                    <i class="bi bi-calendar3 text-primary me-2"></i>
+                                    <span id="currentDateDisplay" class="fw-semibold">Tuesday, Aug 25, 2026</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUMMARY METRICS CARDS (4 Cards) -->
+                <section class="summary-cards-section mb-4">
+                    <div class="row g-3 g-xl-4">
+                        
+                        <!-- Card 1: Current Traffic -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card stat-card-blue h-100">
+                                <div class="stat-card-inner">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <span class="stat-title text-muted">Current Traffic</span>
+                                            <h3 class="stat-value mt-1 mb-0" id="statCurrentTraffic">1,248 <span class="stat-unit">vehicles/hr</span></h3>
+                                        </div>
+                                        <div class="stat-icon-wrapper bg-blue-light text-blue">
+                                            <i class="bi bi-car-front-fill"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between stat-footer">
+                                        <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 rounded-pill" id="statTrafficStatus">
+                                            <i class="bi bi-circle-fill smaller me-1"></i>Moderate
+                                        </span>
+                                        <span class="stat-trend text-muted small"><i class="bi bi-arrow-up-right text-warning me-1"></i>Live Sensor</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Average Speed -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card stat-card-indigo h-100">
+                                <div class="stat-card-inner">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <span class="stat-title text-muted">Average Speed</span>
+                                            <h3 class="stat-value mt-1 mb-0" id="statAvgSpeed">34 <span class="stat-unit">km/h</span></h3>
+                                        </div>
+                                        <div class="stat-icon-wrapper bg-indigo-light text-indigo">
+                                            <i class="bi bi-speedometer2"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between stat-footer">
+                                        <span class="badge bg-danger-subtle text-danger fw-semibold px-2 py-1 rounded-pill" id="statSpeedStatus">
+                                            <i class="bi bi-arrow-down me-1"></i>↓ 8% from normal
+                                        </span>
+                                        <span class="stat-trend text-muted small">Avg flow</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Congestion Level -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card stat-card-red h-100">
+                                <div class="stat-card-inner">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <span class="stat-title text-muted">Congestion Level</span>
+                                            <h3 class="stat-value text-danger mt-1 mb-0" id="statCongestionLevel">HIGH</h3>
+                                        </div>
+                                        <div class="stat-icon-wrapper bg-red-light text-danger">
+                                            <i class="bi bi-cone-striped"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between stat-footer">
+                                        <span class="badge bg-danger text-white fw-bold px-2 py-1 rounded-pill" id="statPeakBadge">
+                                            <i class="bi bi-clock-fill me-1"></i>Peak hour detected
+                                        </span>
+                                        <span class="stat-trend text-danger fw-semibold small">Alert High</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Prediction Accuracy -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card stat-card-emerald h-100">
+                                <div class="stat-card-inner">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <span class="stat-title text-muted">Prediction Accuracy</span>
+                                            <h3 class="stat-value text-success mt-1 mb-0" id="statAccuracy">94.6%</h3>
+                                        </div>
+                                        <div class="stat-icon-wrapper bg-emerald-light text-success">
+                                            <i class="bi bi-cpu"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between stat-footer">
+                                        <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 rounded-pill">
+                                            <i class="bi bi-check-circle-fill me-1"></i>AI Model Accuracy
+                                        </span>
+                                        <span class="stat-trend text-muted small">Validated</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ROW: AI PREDICTION FORM & PREDICTION RESULT -->
+                <section class="prediction-section mb-4" id="prediction-section">
+                    <div class="card main-card shadow-sm border-0">
+                        <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="section-icon-badge bg-primary-subtle text-primary">
+                                            <i class="bi bi-magic"></i>
+                                        </div>
+                                        <h4 class="card-title fw-bold mb-0">AI Traffic Prediction</h4>
+                                    </div>
+                                    <p class="text-muted small mb-0">Simulate parameters to predict traffic volume, congestion level, and expected average speed.</p>
+                                </div>
+                                <span class="badge theme-badge-subtle px-3 py-2 rounded-pill">
+                                    <i class="bi bi-stars text-primary me-1"></i>AI Inference Engine
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4">
+                            <div class="row g-4">
+                                
+                                <!-- Left Column: Form Inputs -->
+                                <div class="col-lg-7">
+                                    <form id="trafficPredictionForm" class="prediction-form">
+                                        <div class="row g-3">
+                                            
+                                            <!-- Location Dropdown -->
+                                            <div class="col-12 col-md-6">
+                                                <label for="predLocation" class="form-label fw-semibold small">
+                                                    <i class="bi bi-geo-alt me-1 text-primary"></i>Location
+                                                </label>
+                                                <select class="form-select form-select-lg custom-input" id="predLocation" required>
+                                                    <option value="Anna Salai" selected>Anna Salai</option>
+                                                    <option value="OMR">OMR (Old Mahabalipuram Rd)</option>
+                                                    <option value="ECR">ECR (East Coast Road)</option>
+                                                    <option value="Mount Road">Mount Road</option>
+                                                    <option value="Guindy Junction">Guindy Junction</option>
+                                                    <option value="Velachery Main Road">Velachery Main Road</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Date Input -->
+                                            <div class="col-12 col-md-6">
+                                                <label for="predDate" class="form-label fw-semibold small">
+                                                    <i class="bi bi-calendar-event me-1 text-primary"></i>Date
+                                                </label>
+                                                <input type="date" class="form-control form-control-lg custom-input" id="predDate" required>
+                                            </div>
+
+                                            <!-- Time Input -->
+                                            <div class="col-12 col-md-6">
+                                                <label for="predTime" class="form-label fw-semibold small">
+                                                    <i class="bi bi-clock me-1 text-primary"></i>Time
+                                                </label>
+                                                <input type="time" class="form-control form-control-lg custom-input" id="predTime" value="18:30" required>
+                                            </div>
+
+                                            <!-- Weather Dropdown -->
+                                            <div class="col-12 col-md-6">
+                                                <label for="predWeather" class="form-label fw-semibold small">
+                                                    <i class="bi bi-cloud-sun me-1 text-primary"></i>Weather
+                                                </label>
+                                                <select class="form-select form-select-lg custom-input" id="predWeather" required>
+                                                    <option value="Clear" selected>Clear</option>
+                                                    <option value="Cloudy">Cloudy</option>
+                                                    <option value="Rain">Rain</option>
+                                                    <option value="Heavy Rain">Heavy Rain</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Day Type Dropdown -->
+                                            <div class="col-12 col-md-6">
+                                                <label for="predDayType" class="form-label fw-semibold small">
+                                                    <i class="bi bi-calendar-week me-1 text-primary"></i>Day Type
+                                                </label>
+                                                <select class="form-select form-select-lg custom-input" id="predDayType" required>
+                                                    <option value="Weekday" selected>Weekday</option>
+                                                    <option value="Weekend">Weekend</option>
+                                                    <option value="Holiday">Holiday</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Road Type Dropdown -->
+                                            <div class="col-12 col-md-6">
+                                                <label for="predRoadType" class="form-label fw-semibold small">
+                                                    <i class="bi bi-sign-turn-right me-1 text-primary"></i>Road Type
+                                                </label>
+                                                <select class="form-select form-select-lg custom-input" id="predRoadType" required>
+                                                    <option value="Highway">Highway</option>
+                                                    <option value="Main Road" selected>Main Road</option>
+                                                    <option value="Residential">Residential</option>
+                                                    <option value="Junction">Junction</option>
+                                                </select>
+                                            </div>
+
+                                            <!-- Submit Button -->
+                                            <div class="col-12 mt-4">
+                                                <button type="submit" class="btn btn-primary btn-lg w-100 btn-predict shadow-sm" id="btnPredictTraffic">
+                                                    <span class="btn-text">
+                                                        <i class="bi bi-cpu-fill me-2"></i>Predict Traffic
+                                                    </span>
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Right Column: AI Output Card -->
+                                <div class="col-lg-5">
+                                    <div class="prediction-result-box h-100 p-4 rounded-4 position-relative" id="predictionResultBox">
+                                        
+                                        <!-- Loading Animation State (Hidden by default) -->
+                                        <div class="prediction-loader d-none text-center" id="predictionLoader">
+                                            <div class="ai-pulse-spinner mb-3">
+                                                <div class="spinner-border text-primary" role="status" style="width: 3.5rem; height: 3.5rem;">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                                <i class="bi bi-cpu-fill spinner-center-icon text-primary"></i>
+                                            </div>
+                                            <h5 class="fw-bold text-primary-theme mb-1">AI model analyzing traffic patterns...</h5>
+                                            <p class="text-muted smaller mb-0">Computing neural network weights across temporal parameters and road factors.</p>
+                                        </div>
+
+                                        <!-- Ready Output Content -->
+                                        <div class="prediction-output" id="predictionOutputContent">
+                                            <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
+                                                <div>
+                                                    <span class="badge bg-primary text-white rounded-pill px-3 py-1 smaller mb-1">
+                                                        <i class="bi bi-check2-circle me-1"></i>AI Forecast Result
+                                                    </span>
+                                                    <h5 class="fw-bold mb-0 text-primary-theme" id="resLocationTitle">Anna Salai</h5>
+                                                </div>
+                                                <div class="text-end">
+                                                    <span class="badge theme-badge-subtle px-2 py-1 smaller" id="resTimestamp">18:30 (Weekday)</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Metric 1: Predicted Traffic Volume -->
+                                            <div class="metric-tile p-3 rounded-3 mb-3">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="text-muted small fw-medium">Predicted Traffic Volume</span>
+                                                    <i class="bi bi-car-front-fill text-primary"></i>
+                                                </div>
+                                                <div class="d-flex align-items-baseline gap-2 mt-1">
+                                                    <h3 class="fw-extrabold text-primary-theme mb-0" id="resVolume">1,420</h3>
+                                                    <span class="text-muted smaller">vehicles/hour</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Metric 2 & 3: Congestion Level & Expected Average Speed -->
+                                            <div class="row g-2 mb-3">
+                                                <div class="col-6">
+                                                    <div class="metric-tile p-3 rounded-3 h-100">
+                                                        <span class="text-muted smaller fw-medium d-block">Congestion Level</span>
+                                                        <div class="mt-1">
+                                                            <span class="badge bg-danger fs-6 px-3 py-1 rounded-pill" id="resCongestion">HIGH</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="metric-tile p-3 rounded-3 h-100">
+                                                        <span class="text-muted smaller fw-medium d-block">Expected Average Speed</span>
+                                                        <div class="mt-1">
+                                                            <span class="fw-bold fs-5 text-primary-theme" id="resSpeed">22</span>
+                                                            <span class="text-muted smaller">km/h</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Congestion Intensity Bar -->
+                                            <div class="congestion-meter-block mb-3 p-3 rounded-3">
+                                                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                                    <span class="text-muted">Congestion Risk Factor</span>
+                                                    <span class="text-danger fw-bold" id="resRiskFactor">85% (High Risk)</span>
+                                                </div>
+                                                <div class="progress progress-congestion" style="height: 10px;">
+                                                    <div class="progress-bar bg-danger progress-bar-striped progress-bar-animated" id="resProgressBar" role="progressbar" style="width: 85%"></div>
+                                                </div>
+                                            </div>
+
+                                            <!-- AI Recommendation Note -->
+                                            <div class="ai-insight-note p-3 rounded-3" id="resInsightBox">
+                                                <div class="d-flex gap-2">
+                                                    <i class="bi bi-lightbulb-fill text-warning fs-5"></i>
+                                                    <div class="smaller">
+                                                        <strong class="d-block ai-insight-title mb-1" id="resInsightTitle">AI Optimization Advisory:</strong>
+                                                        <span class="ai-insight-desc" id="resInsightDesc">Peak congestion detected for selected time window. Consider alternative routes via OMR.</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mt-3 text-center">
+                                                <small class="text-muted smaller fst-italic">
+                                                    <i class="bi bi-info-circle me-1"></i>Mock frontend prediction &bull; Real ML model will be integrated in next phase.
+                                                </small>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================== -->
+                <!-- FEATURE 2: TRAFFIC LEVEL CLASSIFICATION SECTION -->
+                <!-- ==================================================================== -->
+                <section class="classification-section mb-4" id="classification-section">
+                    <!-- Header Banner -->
+                    <div class="tc-header-banner">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="tc-badge-feature"><i class="bi bi-tags-fill"></i> Feature 2: Multi-Class Density</span>
+                                    <span class="ja-badge-origin historical">
+                                        <i class="bi bi-database-check"></i>
+                                        <span>Historical Traffic Observations (ml/data/traffic_data.csv)</span>
+                                    </span>
+                                </div>
+                                <h3 class="fw-bold mb-1 tc-banner-title">Traffic Level Classification</h3>
+                                <p class="tc-banner-desc mb-0 small">
+                                    Categorize urban traffic flow into LOW, MODERATE, and HIGH states using transparent rule baselines and pre-trained Random Forest ML inference.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge tc-banner-badge px-3 py-2 fw-semibold border shadow-sm">
+                                    <i class="bi bi-shield-check text-success me-1"></i>3-Class Flow Model Active
+                                </span>
+                                <button class="btn btn-outline-light btn-sm px-3 rounded-pill" id="tcRefreshBtn" title="Refresh Classification">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Toolbar -->
+                    <div class="tc-filter-toolbar">
+                        <div class="row g-3 align-items-end">
+                            <!-- Location Filter -->
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <label class="form-label" for="tcCityFilter"><i class="bi bi-geo-alt text-danger me-1"></i>Location / City</label>
+                                <select class="form-select form-select-sm" id="tcCityFilter">
+                                    <option value="Chennai" selected>Chennai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Coimbatore">Coimbatore</option>
+                                    <option value="Madurai">Madurai</option>
+                                    <option value="All">All Cities (Network View)</option>
+                                </select>
+                            </div>
+
+                            <!-- Date Filter -->
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <label class="form-label" for="tcDateFilter"><i class="bi bi-calendar-event text-info me-1"></i>Date</label>
+                                <select class="form-select form-select-sm" id="tcDateFilter">
+                                    <option value="All">All Observation Dates (Average)</option>
+                                </select>
+                            </div>
+
+                            <!-- Hour Filter -->
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <label class="form-label" for="tcHourFilter"><i class="bi bi-clock text-warning me-1"></i>Time / Hour</label>
+                                <select class="form-select form-select-sm" id="tcHourFilter">
+                                    <option value="All">All Hours (24h Aggregate)</option>
+                                    <option value="0">00:00 (12:00 AM)</option>
+                                    <option value="1">01:00 (01:00 AM)</option>
+                                    <option value="2">02:00 (02:00 AM)</option>
+                                    <option value="3">03:00 (03:00 AM)</option>
+                                    <option value="4">04:00 (04:00 AM)</option>
+                                    <option value="5">05:00 (05:00 AM)</option>
+                                    <option value="6">06:00 (06:00 AM)</option>
+                                    <option value="7">07:00 (07:00 AM - Morning Rush)</option>
+                                    <option value="8">08:00 (08:00 AM - Peak Rush)</option>
+                                    <option value="9">09:00 (09:00 AM - Peak Rush)</option>
+                                    <option value="10">10:00 (10:00 AM)</option>
+                                    <option value="11">11:00 (11:00 AM)</option>
+                                    <option value="12">12:00 (12:00 PM - Midday)</option>
+                                    <option value="13">13:00 (01:00 PM)</option>
+                                    <option value="14">14:00 (02:00 PM)</option>
+                                    <option value="15">15:00 (03:00 PM)</option>
+                                    <option value="16">16:00 (04:00 PM)</option>
+                                    <option value="17">17:00 (05:00 PM - Evening Rush)</option>
+                                    <option value="18">18:00 (06:00 PM - Peak Rush)</option>
+                                    <option value="19">19:00 (07:00 PM - Peak Rush)</option>
+                                    <option value="20">20:00 (08:00 PM)</option>
+                                    <option value="21">21:00 (09:00 PM)</option>
+                                    <option value="22">22:00 (10:00 PM)</option>
+                                    <option value="23">23:00 (11:00 PM)</option>
+                                </select>
+                            </div>
+
+                            <!-- Level Filter -->
+                            <div class="col-12 col-sm-6 col-lg-2">
+                                <label class="form-label" for="tcLevelFilter"><i class="bi bi-funnel text-primary me-1"></i>Filter Level</label>
+                                <select class="form-select form-select-sm" id="tcLevelFilter">
+                                    <option value="All">All Levels (3 Classes)</option>
+                                    <option value="LOW">LOW Only (Green)</option>
+                                    <option value="MODERATE">MODERATE Only (Amber)</option>
+                                    <option value="HIGH">HIGH Only (Red)</option>
+                                </select>
+                            </div>
+
+                            <!-- Reset Button -->
+                            <div class="col-12 col-lg-1 text-end">
+                                <button class="btn btn-outline-secondary btn-sm w-100 py-2 rounded-2" id="tcResetFiltersBtn" title="Reset Filters">
+                                    <i class="bi bi-x-circle me-1"></i>Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Category Stat Cards -->
+                    <div class="row g-3 g-xl-4 mb-4">
+                        <!-- Total -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="tc-stat-card">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <span class="text-muted smaller fw-bold text-uppercase">Total Observations</span>
+                                        <div class="tc-stat-val mt-1" id="tcStatTotal">0</div>
+                                    </div>
+                                    <div class="ja-stat-icon blue">
+                                        <i class="bi bi-database-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                    <span class="smaller text-muted">Filtered Records</span>
+                                    <span class="badge bg-light text-dark border smaller">Full Dataset</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LOW (Green) -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="tc-stat-card border-success-subtle">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <span class="text-success smaller fw-bold text-uppercase"><i class="bi bi-circle-fill me-1 smaller"></i>LOW Traffic Flow</span>
+                                        <div class="tc-stat-val text-success mt-1">
+                                            <span id="tcStatLowCount">0</span>
+                                            <span class="tc-stat-pct text-success" id="tcStatLowPct">0.0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="ja-stat-icon emerald">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                    <span class="smaller text-muted">Volume &lt; 500 &bull; Speed &gt; 40 km/h</span>
+                                    <span class="tc-pill low py-0 px-2 smaller">LOW</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MODERATE (Amber) -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="tc-stat-card border-warning-subtle">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <span class="text-warning-emphasis smaller fw-bold text-uppercase"><i class="bi bi-circle-fill me-1 smaller"></i>MODERATE Flow</span>
+                                        <div class="tc-stat-val text-warning-emphasis mt-1">
+                                            <span id="tcStatModCount">0</span>
+                                            <span class="tc-stat-pct text-warning-emphasis" id="tcStatModPct">0.0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="ja-stat-icon amber">
+                                        <i class="bi bi-dash-circle-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                    <span class="smaller text-muted">Standard Operating Flow</span>
+                                    <span class="tc-pill moderate py-0 px-2 smaller">MODERATE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HIGH (Red) -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="tc-stat-card border-danger-subtle">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <span class="text-danger smaller fw-bold text-uppercase"><i class="bi bi-circle-fill me-1 smaller"></i>HIGH Congestion</span>
+                                        <div class="tc-stat-val text-danger mt-1">
+                                            <span id="tcStatHighCount">0</span>
+                                            <span class="tc-stat-pct text-danger" id="tcStatHighPct">0.0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="ja-stat-icon red" style="background: #fef2f2; color: #ef4444;">
+                                        <i class="bi bi-exclamation-octagon-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                    <span class="smaller text-muted">Volume &ge; 1000 OR Speed &le; 20 km/h</span>
+                                    <span class="tc-pill high py-0 px-2 smaller">HIGH</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row: Distribution Chart & Interactive Evaluator -->
+                    <div class="row g-4 mb-4">
+                        <!-- Left: Distribution Chart -->
+                        <div class="col-12 col-xl-5">
+                            <div class="tc-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h5 class="fw-bold mb-0 text-primary-theme"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Traffic Level Distribution</h5>
+                                        <p class="text-muted smaller mb-0">Breakdown of LOW, MODERATE, and HIGH observations across active filter.</p>
+                                    </div>
+                                </div>
+                                <div class="tc-chart-box mb-3">
+                                    <canvas id="tcDistributionChart"></canvas>
+                                </div>
+
+                                <!-- Baseline Threshold Rules Card -->
+                                <div class="tc-result-rule-box p-3 rounded-3 border">
+                                    <div class="fw-bold small text-primary-theme mb-1"><i class="bi bi-info-circle-fill text-primary me-1"></i>Demonstration Rule Baseline Criteria:</div>
+                                    <ul class="smaller text-muted mb-2 ps-3">
+                                        <li><strong class="text-success">LOW (Green):</strong> Volume &lt; 500 veh/hr <em>AND</em> Speed &gt; 40 km/h</li>
+                                        <li><strong class="text-danger">HIGH (Red):</strong> Volume &ge; 1,000 veh/hr <em>OR</em> Speed &le; 20 km/h (Bottleneck)</li>
+                                        <li><strong class="text-warning-emphasis">MODERATE (Amber):</strong> Intermediate traffic flow between LOW and HIGH</li>
+                                    </ul>
+                                    <div class="smaller text-secondary fst-italic">
+                                        * Note: Configurable demonstration baseline thresholds for flow analysis; not universal traffic standards.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Interactive Classification Evaluator -->
+                        <div class="col-12 col-xl-7" id="tcEvaluatorContainer">
+                            <div class="tc-card h-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <div>
+                                        <h5 class="fw-bold mb-0 text-primary-theme"><i class="bi bi-sliders text-success me-2"></i>Interactive Flow Classifier</h5>
+                                        <p class="text-muted smaller mb-0">Test observation parameters to evaluate rule baseline and pre-trained Random Forest ML model.</p>
+                                    </div>
+                                    <!-- Quick Preset Buttons -->
+                                    <div class="d-flex gap-1">
+                                        <button class="btn btn-outline-success tc-preset-btn" id="tcPresetLow" title="Test Low Traffic">
+                                            <i class="bi bi-check2 me-1"></i>Low Preset
+                                        </button>
+                                        <button class="btn btn-outline-warning tc-preset-btn" id="tcPresetMod" title="Test Moderate Traffic">
+                                            <i class="bi bi-dash me-1"></i>Mod Preset
+                                        </button>
+                                        <button class="btn btn-outline-danger tc-preset-btn" id="tcPresetHigh" title="Test High Congestion">
+                                            <i class="bi bi-exclamation me-1"></i>High Preset
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Validation Alert Banner -->
+                                <div id="tcValidationAlert" class="tc-alert-box"></div>
+
+                                <!-- Evaluator Form -->
+                                <form id="tcEvaluatorForm" class="tc-form-card mb-3">
+                                    <div class="row g-2">
+                                        <div class="col-6 col-sm-4">
+                                            <label class="form-label" for="tcEvalLocation">Location / Road</label>
+                                            <input type="text" class="form-control form-control-sm" id="tcEvalLocation" value="Anna Salai">
+                                        </div>
+                                        <div class="col-6 col-sm-4">
+                                            <label class="form-label" for="tcEvalRoad">Road Type</label>
+                                            <select class="form-select form-select-sm" id="tcEvalRoad">
+                                                <option value="Main Road" selected>Main Road (4L)</option>
+                                                <option value="Highway">Highway (6L)</option>
+                                                <option value="Junction">Junction (4L)</option>
+                                                <option value="Residential">Residential (2L)</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6 col-sm-4">
+                                            <label class="form-label" for="tcEvalVolume">Traffic Volume (veh/hr)</label>
+                                            <input type="number" class="form-control form-control-sm" id="tcEvalVolume" value="1250" placeholder="e.g. 850">
+                                        </div>
+                                        <div class="col-6 col-sm-4">
+                                            <label class="form-label" for="tcEvalSpeed">Average Speed (km/h)</label>
+                                            <input type="number" step="0.1" class="form-control form-control-sm" id="tcEvalSpeed" value="18.0" placeholder="e.g. 35.0">
+                                        </div>
+                                        <div class="col-6 col-sm-4">
+                                            <label class="form-label" for="tcEvalWeather">Weather Condition</label>
+                                            <select class="form-select form-select-sm" id="tcEvalWeather">
+                                                <option value="Clear">Clear</option>
+                                                <option value="Cloudy">Cloudy</option>
+                                                <option value="Rain" selected>Rain</option>
+                                                <option value="Heavy Rain">Heavy Rain</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6 col-sm-4">
+                                            <label class="form-label" for="tcEvalTime">Time of Day</label>
+                                            <input type="text" class="form-control form-control-sm" id="tcEvalTime" value="09:00" placeholder="HH:MM">
+                                        </div>
+                                    </div>
+                                    <div class="text-end mt-2">
+                                        <button type="submit" class="btn btn-primary btn-sm px-4 fw-semibold rounded-2">
+                                            <i class="bi bi-lightning-charge-fill me-1"></i>Classify Observation
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Classification Result Box (Requirements 3, 4) -->
+                                <div id="tcResultContainer">
+                                    <div class="tc-result-box red" id="tcResultBox">
+                                        <div class="tc-result-icon" id="tcResultIcon">
+                                            <i class="bi bi-exclamation-octagon-fill"></i>
+                                        </div>
+                                        <div class="tc-result-badge" id="tcResultBadge">HIGH TRAFFIC FLOW</div>
+                                        <div class="smaller text-muted mb-2" id="tcResultParams">
+                                            <span><i class="bi bi-geo-alt-fill text-danger me-1"></i>Anna Salai</span> &bull;
+                                            <span><i class="bi bi-car-front-fill text-primary me-1"></i>1,250 veh/hr</span> &bull;
+                                            <span><i class="bi bi-speedometer2 text-info me-1"></i>18.0 km/h</span>
+                                        </div>
+                                        <p class="small fw-semibold text-primary-theme mb-2" id="tcResultExplanation">
+                                            Classified as HIGH: Volume (1,250 veh/hr) &ge; 1,000 veh/hr threshold; Speed (18.0 km/h) &le; 20 km/h threshold. Severe density bottleneck.
+                                        </p>
+                                        <div class="tc-result-rule-box p-3 rounded-3 border text-start" id="tcResultRule"></div>
+                                        <div id="tcMlResultContainer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Observation Registry Table (Requirements 7, 10) -->
+                    <div class="tc-card">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-0 text-primary-theme"><i class="bi bi-table text-primary me-2"></i>Historical Observations Registry</h5>
+                                <p class="text-muted smaller mb-0">Genuine historical traffic observation records with multi-class category labels.</p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-primary-subtle text-primary fw-semibold" id="tcTableCountBadge">0 Records</span>
+                            </div>
+                        </div>
+                        <div class="table-responsive tc-table-responsive">
+                            <table class="table tc-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Sample ID & Time</th>
+                                        <th>Corridor & City</th>
+                                        <th>Road Type</th>
+                                        <th>Traffic Volume</th>
+                                        <th>Speed & Weather</th>
+                                        <th>Classification</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tcTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Table Pagination -->
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-2">
+                            <span class="smaller text-muted" id="tcTablePageLabel">Page 1 of 1</span>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary" id="tcTablePrevBtn" disabled>
+                                    <i class="bi bi-chevron-left me-1"></i>Previous
+                                </button>
+                                <button class="btn btn-outline-secondary" id="tcTableNextBtn" disabled>
+                                    Next<i class="bi bi-chevron-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ROW: TRAFFIC VOLUME FORECAST CHART & ROUTE RECOMMENDATION -->
+                <div class="row g-4 mb-4">
+                    
+                    <!-- Traffic Forecast Chart -->
+                    <div class="col-12 col-xl-8" id="analytics-section">
+                        <div class="card main-card shadow-sm border-0 h-100">
+                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <div class="section-icon-badge bg-primary-subtle text-primary">
+                                                <i class="bi bi-graph-up-arrow"></i>
+                                            </div>
+                                            <h4 class="card-title fw-bold mb-0">Traffic Volume Forecast</h4>
+                                        </div>
+                                        <p class="text-muted small mb-0">Realistic hourly volume curve from 6 AM to 10 PM distinguishing historical and predicted portions.</p>
+                                    </div>
+                                    <div class="chart-legend-pills d-flex align-items-center gap-2">
+                                        <span class="badge bg-primary text-white px-2 py-1 smaller">
+                                            <i class="bi bi-circle-fill me-1"></i>Historical Traffic (6 AM - 2 PM)
+                                        </span>
+                                        <span class="badge bg-warning text-dark px-2 py-1 smaller">
+                                            <i class="bi bi-dash-lg me-1"></i>Predicted Traffic (2 PM - 10 PM)
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="chart-container position-relative" style="min-height: 320px; height: 350px;">
+                                    <canvas id="trafficForecastChart"></canvas>
+                                </div>
+                                <div class="row text-center mt-3 pt-3 border-top g-2">
+                                    <div class="col-4">
+                                        <span class="text-muted smaller d-block">Morning Peak (9 AM)</span>
+                                        <strong class="text-primary-theme small">1,580 veh/hr</strong>
+                                    </div>
+                                    <div class="col-4">
+                                        <span class="text-muted smaller d-block">Mid-day Off-Peak (1 PM)</span>
+                                        <strong class="text-success small">720 veh/hr</strong>
+                                    </div>
+                                    <div class="col-4">
+                                        <span class="text-muted smaller d-block">Evening Peak Forecast (6 PM)</span>
+                                        <strong class="text-danger small">1,720 veh/hr</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Route Recommendation -->
+                    <div class="col-12 col-xl-4" id="routes-section">
+                        <div class="card main-card shadow-sm border-0 h-100">
+                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <div class="section-icon-badge bg-success-subtle text-success">
+                                        <i class="bi bi-signpost-split-fill"></i>
+                                    </div>
+                                    <h4 class="card-title fw-bold mb-0">Smart Route Recommendation</h4>
+                                </div>
+                                <p class="text-muted small mb-0">AI-driven navigation comparison & time savings.</p>
+                            </div>
+                            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                
+                                <div class="route-comparison-wrapper">
+                                    <!-- Current Route -->
+                                    <div class="route-card congested-route p-3 rounded-3 mb-3 border">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="badge bg-danger-subtle text-danger fw-bold px-2 py-1 rounded-pill smaller">
+                                                Current Route
+                                            </span>
+                                            <span class="badge bg-danger text-white rounded-pill smaller">HIGH</span>
+                                        </div>
+                                        <div class="route-path-title fw-bold text-primary-theme mb-1">
+                                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>Anna Salai &rarr; Guindy
+                                        </div>
+                                        <div class="d-flex justify-content-between text-muted smaller mt-2">
+                                            <span><i class="bi bi-clock me-1"></i>Time: <strong>42 mins</strong></span>
+                                            <span><i class="bi bi-speedometer me-1"></i>Avg Speed: <strong>18 km/h</strong></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Recommended Route -->
+                                    <div class="route-card recommended-route p-3 rounded-3 mb-3 border">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="badge bg-success text-white fw-bold px-2 py-1 rounded-pill smaller">
+                                                <i class="bi bi-stars me-1"></i>Recommended Route
+                                            </span>
+                                            <span class="badge bg-success-subtle text-success fw-bold rounded-pill smaller">MODERATE</span>
+                                        </div>
+                                        <div class="route-path-title fw-bold text-primary-theme mb-1">
+                                            <i class="bi bi-sign-turn-slight-right-fill text-success me-1"></i>OMR &rarr; Velachery
+                                        </div>
+                                        <div class="d-flex justify-content-between text-muted smaller mt-2">
+                                            <span><i class="bi bi-clock me-1"></i>Time: <strong>24 mins</strong></span>
+                                            <span><i class="bi bi-speedometer me-1"></i>Avg Speed: <strong>36 km/h</strong></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Estimated Time Saved Pill -->
+                                    <div class="time-savings-pill p-3 rounded-3 text-center mb-3">
+                                        <div class="d-flex align-items-center justify-content-center gap-2">
+                                            <i class="bi bi-stopwatch-fill fs-3 text-success"></i>
+                                            <div class="text-start">
+                                                <span class="text-muted smaller d-block fw-semibold">Estimated Time Saved</span>
+                                                <h4 class="fw-extrabold text-success mb-0">18 minutes</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Button Trigger Modal -->
+                                <button class="btn btn-primary w-100 py-2 fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#alternativeRoutesModal">
+                                    <i class="bi bi-map me-2"></i>View Alternative Routes
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ==================================================================== -->
+                <!-- FEATURE 1: ROUTE JUNCTION ANALYSIS SECTION -->
+                <!-- ==================================================================== -->
+                <section class="junction-analysis-section mb-4" id="junction-analysis-section">
+                    <!-- Header Banner -->
+                    <div class="ja-header-banner">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="ja-badge-feature"><i class="bi bi-diagram-3-fill"></i> New Module</span>
+                                    <span id="jaDataOriginBadge" class="ja-badge-origin historical">
+                                        <i class="bi bi-database-check"></i>
+                                        <span>Historical Traffic Observations (ml/data/traffic_data.csv)</span>
+                                    </span>
+                                </div>
+                                <h3 class="fw-bold mb-1 ja-banner-title">Route Junction Analysis</h3>
+                                <p class="ja-banner-desc mb-0 small">
+                                    Compare traffic volume, vehicle speed, congestion density, and road approach telemetry across urban junctions.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge ja-banner-badge px-3 py-2 fw-semibold border shadow-sm">
+                                    <i class="bi bi-geo-alt-fill text-danger me-1"></i>Active: <span id="jaActiveSegmentName">All Corridors</span>
+                                </span>
+                                <button class="btn btn-outline-light btn-sm px-3 rounded-pill" id="jaRefreshBtn" title="Refresh Analysis">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Toolbar -->
+                    <div class="ja-filter-toolbar">
+                        <div class="row g-3 align-items-end">
+                            <!-- Location (City) Filter -->
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <label class="form-label" for="jaCityFilter"><i class="bi bi-geo-alt text-danger me-1"></i>Location / City</label>
+                                <select class="form-select form-select-sm" id="jaCityFilter">
+                                    <option value="Chennai" selected>Chennai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Coimbatore">Coimbatore</option>
+                                    <option value="Madurai">Madurai</option>
+                                    <option value="All">All Cities (Network View)</option>
+                                </select>
+                            </div>
+
+                            <!-- Junction / Road Segment Filter -->
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <label class="form-label" for="jaJunctionFilter"><i class="bi bi-signpost-split text-primary me-1"></i>Junction / Segment</label>
+                                <select class="form-select form-select-sm" id="jaJunctionFilter">
+                                    <option value="All">All Corridors & Junctions (City Overview)</option>
+                                </select>
+                            </div>
+
+                            <!-- Observation Date Filter -->
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <label class="form-label" for="jaDateFilter"><i class="bi bi-calendar-event text-info me-1"></i>Date</label>
+                                <select class="form-select form-select-sm" id="jaDateFilter">
+                                    <option value="All">All Observation Dates (Average)</option>
+                                </select>
+                            </div>
+
+                            <!-- Time / Hour Filter -->
+                            <div class="col-12 col-sm-6 col-lg-2">
+                                <label class="form-label" for="jaHourFilter"><i class="bi bi-clock text-warning me-1"></i>Time / Hour</label>
+                                <select class="form-select form-select-sm" id="jaHourFilter">
+                                    <option value="All">All Hours (24h Avg)</option>
+                                    <option value="0">00:00 (12:00 AM)</option>
+                                    <option value="1">01:00 (01:00 AM)</option>
+                                    <option value="2">02:00 (02:00 AM)</option>
+                                    <option value="3">03:00 (03:00 AM)</option>
+                                    <option value="4">04:00 (04:00 AM)</option>
+                                    <option value="5">05:00 (05:00 AM)</option>
+                                    <option value="6">06:00 (06:00 AM)</option>
+                                    <option value="7">07:00 (07:00 AM - Morning Rush)</option>
+                                    <option value="8">08:00 (08:00 AM - Peak Rush)</option>
+                                    <option value="9">09:00 (09:00 AM - Peak Rush)</option>
+                                    <option value="10">10:00 (10:00 AM)</option>
+                                    <option value="11">11:00 (11:00 AM)</option>
+                                    <option value="12">12:00 (12:00 PM - Midday)</option>
+                                    <option value="13">13:00 (01:00 PM)</option>
+                                    <option value="14">14:00 (02:00 PM)</option>
+                                    <option value="15">15:00 (03:00 PM)</option>
+                                    <option value="16">16:00 (04:00 PM)</option>
+                                    <option value="17">17:00 (05:00 PM - Evening Rush)</option>
+                                    <option value="18">18:00 (06:00 PM - Peak Rush)</option>
+                                    <option value="19">19:00 (07:00 PM - Peak Rush)</option>
+                                    <option value="20">20:00 (08:00 PM)</option>
+                                    <option value="21">21:00 (09:00 PM)</option>
+                                    <option value="22">22:00 (10:00 PM)</option>
+                                    <option value="23">23:00 (11:00 PM)</option>
+                                </select>
+                            </div>
+
+                            <!-- Reset Button -->
+                            <div class="col-12 col-lg-1 text-end">
+                                <button class="btn btn-outline-secondary btn-sm w-100 py-2 rounded-2" id="jaResetFiltersBtn" title="Reset Filters">
+                                    <i class="bi bi-x-circle me-1"></i>Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="jaLoadingState" class="ja-state-overlay" style="display: none;">
+                        <div class="ja-spinner"></div>
+                        <h5 class="fw-bold text-primary-theme mb-1">Loading Junction Telemetry...</h5>
+                        <p class="text-muted smaller mb-0">Querying historical observations and directional loop sensor records from dataset.</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="jaEmptyState" class="ja-state-overlay" style="display: none;">
+                        <i class="bi bi-inbox text-warning ja-state-icon"></i>
+                        <h5 class="fw-bold text-primary-theme mb-2">No Matching Observations Found</h5>
+                        <p class="text-muted small mb-3" id="jaEmptyMessage">No traffic records match the selected filter combination.</p>
+                        <button class="btn btn-primary btn-sm px-4 rounded-pill" onclick="document.getElementById('jaResetFiltersBtn').click()">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Filters to Baseline
+                        </button>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="jaErrorState" class="ja-state-overlay" style="display: none;">
+                        <i class="bi bi-exclamation-octagon text-danger ja-state-icon"></i>
+                        <h5 class="fw-bold text-danger mb-2">Junction Analysis Service Error</h5>
+                        <p class="text-muted small mb-3" id="jaErrorMessage">Unable to load junction telemetry.</p>
+                        <button class="btn btn-outline-danger btn-sm px-4 rounded-pill" id="jaRetryBtn" onclick="document.getElementById('jaRefreshBtn').click()">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Retry Request
+                        </button>
+                    </div>
+
+                    <!-- Main Content Container -->
+                    <div id="jaContentContainer">
+                        <!-- 4 Key Metrics Cards -->
+                        <div class="row g-3 g-xl-4 mb-4">
+                            <!-- 1: Traffic Volume -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="ja-stat-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <span class="text-muted smaller fw-bold text-uppercase">Traffic Volume</span>
+                                            <div class="ja-stat-val mt-1">
+                                                <span id="jaMetricVolume">0</span><span class="ja-stat-unit">veh/hr</span>
+                                            </div>
+                                        </div>
+                                        <div class="ja-stat-icon blue">
+                                            <i class="bi bi-car-front-fill"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                        <span class="smaller text-muted" id="jaMetricVolumeSub">Peak Window: --</span>
+                                        <span class="badge bg-blue-light text-primary smaller"><i class="bi bi-bar-chart-fill me-1"></i>Volume</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2: Average Speed -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="ja-stat-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <span class="text-muted smaller fw-bold text-uppercase">Average Speed</span>
+                                            <div class="ja-stat-val mt-1">
+                                                <span id="jaMetricSpeed">0.0</span><span class="ja-stat-unit">km/h</span>
+                                            </div>
+                                        </div>
+                                        <div class="ja-stat-icon emerald">
+                                            <i class="bi bi-speedometer2"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                        <span class="smaller text-muted" id="jaMetricSpeedSub">Flow condition: --</span>
+                                        <span class="badge bg-success-subtle text-success smaller"><i class="bi bi-lightning-charge-fill me-1"></i>Velocity</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3: Congestion Level -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="ja-stat-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <span class="text-muted smaller fw-bold text-uppercase">Congestion Level</span>
+                                            <div class="mt-2">
+                                                <span class="ja-pill moderate" id="jaMetricCongestion">
+                                                    <i class="bi bi-circle-fill smaller me-1"></i>MODERATE
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="ja-stat-icon amber">
+                                            <i class="bi bi-cone-striped"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                        <span class="smaller text-muted" id="jaMetricCongestionSub">Distribution: --</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4: Infrastructure & Dominant Fleet -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="ja-stat-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div>
+                                            <span class="text-muted smaller fw-bold text-uppercase">Road Approaches</span>
+                                            <div class="fw-bold fs-6 text-primary-theme mt-1" id="jaMetricRoad">Main Road (4 Lanes)</div>
+                                            <div class="smaller text-muted mt-1" id="jaMetricRoadSub">Dominant Fleet: Cars</div>
+                                        </div>
+                                        <div class="ja-stat-icon purple">
+                                            <i class="bi bi-diagram-2-fill"></i>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                        <span class="smaller text-muted">Corridor Segment Capacity</span>
+                                        <span class="badge bg-purple-light text-primary smaller"><i class="bi bi-layers-fill me-1"></i>Lanes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row: Volume Comparison Chart & Directional Flow -->
+                        <div class="row g-4 mb-4">
+                            <!-- Comparison Chart (Col-8) -->
+                            <div class="col-12 col-xl-8">
+                                <div class="ja-card h-100">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                        <div>
+                                            <h5 class="fw-bold mb-0 text-primary-theme"><i class="bi bi-bar-chart-line-fill text-primary me-2"></i>Traffic Volume Across Junctions</h5>
+                                            <p class="text-muted smaller mb-0">Comparative vehicle volume (bars) and average speed (line) across corridors in current filter.</p>
+                                        </div>
+                                        <span class="badge theme-badge-subtle px-2 py-1 smaller">Dual-Axis Telemetry</span>
+                                    </div>
+                                    <div class="ja-chart-box">
+                                        <canvas id="jaVolumeChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Directional Flow Analysis (Col-4) -->
+                            <div class="col-12 col-xl-4">
+                                <div class="ja-card h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div>
+                                            <h5 class="fw-bold mb-0 text-primary-theme"><i class="bi bi-compass-fill text-info me-2"></i>Directional Traffic Flow</h5>
+                                            <p class="text-muted smaller mb-0">Directional loop detector observations (North, South, East, West).</p>
+                                        </div>
+                                    </div>
+                                    <div id="jaDirectionalContainer">
+                                        <!-- Rendered by js/junction_analysis.js -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row: Junction Telemetry Table & Congestion Hotspots -->
+                        <div class="row g-4 mb-4">
+                            <!-- Junction Telemetry Table (Col-8) -->
+                            <div class="col-12 col-xl-8">
+                                <div class="ja-card h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div>
+                                            <h5 class="fw-bold mb-0 text-primary-theme"><i class="bi bi-table text-primary me-2"></i>Junction Telemetry Registry</h5>
+                                            <p class="text-muted smaller mb-0">Junction name, traffic volume, average speed, and congestion classification.</p>
+                                        </div>
+                                        <span class="badge bg-primary-subtle text-primary fw-semibold" id="jaTableCount">0 Corridors</span>
+                                    </div>
+                                    <div class="table-responsive ja-table-responsive">
+                                        <table class="table ja-table align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th>Junction / Corridor</th>
+                                                    <th>Road Type & Lanes</th>
+                                                    <th>Traffic Volume</th>
+                                                    <th>Average Speed</th>
+                                                    <th>Congestion Level</th>
+                                                    <th>Dominant Fleet</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="jaTableBody">
+                                                <!-- Populated dynamically -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Congestion Hotspot Ranking (Col-4) -->
+                            <div class="col-12 col-xl-4">
+                                <div class="ja-card h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div>
+                                            <h5 class="fw-bold mb-0 text-primary-theme"><i class="bi bi-fire text-danger me-2"></i>Congestion Hotspots</h5>
+                                            <p class="text-muted smaller mb-0">Most congested junctions ranked by defined density pressure metric.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Metric Definition Box (Requirement 6) -->
+                                    <div class="ja-formula-box mb-3">
+                                        <div class="fw-bold text-primary-theme mb-1"><i class="bi bi-calculator me-1 text-primary"></i>Hotspot Metric Formula:</div>
+                                        <code>Hotspot Score = (High Congestion % × 0.6) + (Avg Volume ÷ Avg Speed × 0.4)</code>
+                                        <div class="smaller text-muted mt-1" id="jaMetricExplanation">
+                                            Combines historical frequency of severe congestion intervals with density bottleneck pressure ratio.
+                                        </div>
+                                    </div>
+
+                                    <!-- Hotspots List -->
+                                    <div id="jaHotspotsContainer">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================================== -->
+                <!-- FEATURE 3: VEHICLE TYPE BREAKDOWN SECTION -->
+                <!-- ==================================================================== -->
+                <section class="vehicle-breakdown-section mb-4" id="vehicle-breakdown-section">
+                    <!-- Header Banner -->
+                    <div class="vb-header-banner">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="vb-badge-feature"><i class="bi bi-truck-front-fill"></i> Fleet Composition</span>
+                                    <span class="badge vb-banner-badge" style="font-size: 0.75rem;">
+                                        <i class="bi bi-broadcast"></i> Calibrated Induction Loop Telemetry
+                                    </span>
+                                </div>
+                                <h3 class="fw-bold mb-1 vb-banner-title">Vehicle Type Breakdown</h3>
+                                <p class="vb-banner-desc mb-0 small">
+                                    Composition analysis of observed traffic volume across junctions and time periods from ground truth roadway sensors.
+                                </p>
+                            </div>
+                            <div class="text-md-end vb-fleet-stat-box px-3 py-2 rounded-3 border">
+                                <span class="d-block small vb-fleet-label text-uppercase fw-semibold" style="letter-spacing: 0.05em;">Total Fleet Observed</span>
+                                <div class="d-flex align-items-baseline justify-content-md-end gap-1">
+                                    <span class="fs-2 fw-bolder vb-fleet-val" id="vbTotalFleetCount">0</span>
+                                    <span class="small vb-fleet-sub">vehicles</span>
+                                </div>
+                                <div class="small vb-fleet-sub" style="font-size: 0.72rem;">
+                                    <span id="vbCurrentLocationLabel">All Corridors</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alert Banner (For empty states or warnings) -->
+                    <div id="vbAlertBanner" class="vb-alert-banner"></div>
+
+                    <!-- Filter Control Bar -->
+                    <div class="vb-filter-bar">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="vb-filter-label" for="vbFilterCity">
+                                    <i class="bi bi-geo-alt-fill text-primary"></i> Region / City
+                                </label>
+                                <select id="vbFilterCity" class="vb-select">
+                                    <option value="Chennai" selected>Chennai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Coimbatore">Coimbatore</option>
+                                    <option value="Madurai">Madurai</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="vb-filter-label" for="vbFilterJunction">
+                                    <i class="bi bi-signpost-split-fill text-primary"></i> Junction / Corridor
+                                </label>
+                                <select id="vbFilterJunction" class="vb-select">
+                                    <option value="All">All Junctions</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-3">
+                                <label class="vb-filter-label" for="vbFilterDate">
+                                    <i class="bi bi-calendar3 text-primary"></i> Observation Date
+                                </label>
+                                <select id="vbFilterDate" class="vb-select">
+                                    <option value="All">All Available Dates</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-2">
+                                <label class="vb-filter-label" for="vbFilterHour">
+                                    <i class="bi bi-clock-fill text-primary"></i> Time Period
+                                </label>
+                                <select id="vbFilterHour" class="vb-select">
+                                    <option value="All">All Hours</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-sm-6 col-md-1 text-md-end">
+                                <button type="button" class="btn btn-outline-secondary btn-sm w-100" id="vbResetFiltersBtn" title="Reset all filters">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Category Stat Cards -->
+                    <div class="row g-3 mb-4">
+                        <!-- Two-Wheelers -->
+                        <div class="col-6 col-lg-3">
+                            <div class="vb-cat-card cat-bikes">
+                                <div>
+                                    <div class="vb-cat-header">
+                                        <span class="vb-cat-title">Two-Wheelers</span>
+                                        <div class="vb-cat-icon icon-bikes">
+                                            <i class="bi bi-bicycle"></i>
+                                        </div>
+                                    </div>
+                                    <div class="vb-cat-value" id="vbBikesCount">0</div>
+                                    <div class="vb-cat-sub text-success fw-semibold d-flex justify-content-between align-items-center">
+                                        <span>Motorcycles / Scooters</span>
+                                        <span id="vbBikesPct">0.0%</span>
+                                    </div>
+                                </div>
+                                <div class="vb-progress-bar-wrap">
+                                    <div class="vb-progress-bar bg-success" id="vbBikesBar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Private Cars -->
+                        <div class="col-6 col-lg-3">
+                            <div class="vb-cat-card cat-cars">
+                                <div>
+                                    <div class="vb-cat-header">
+                                        <span class="vb-cat-title">Cars / Sedans</span>
+                                        <div class="vb-cat-icon icon-cars">
+                                            <i class="bi bi-car-front-fill"></i>
+                                        </div>
+                                    </div>
+                                    <div class="vb-cat-value" id="vbCarsCount">0</div>
+                                    <div class="vb-cat-sub text-primary fw-semibold d-flex justify-content-between align-items-center">
+                                        <span>Light Motor Vehicles</span>
+                                        <span id="vbCarsPct">0.0%</span>
+                                    </div>
+                                </div>
+                                <div class="vb-progress-bar-wrap">
+                                    <div class="vb-progress-bar bg-primary" id="vbCarsBar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Public Transit Buses -->
+                        <div class="col-6 col-lg-3">
+                            <div class="vb-cat-card cat-buses">
+                                <div>
+                                    <div class="vb-cat-header">
+                                        <span class="vb-cat-title">Transit Buses</span>
+                                        <div class="vb-cat-icon icon-buses">
+                                            <i class="bi bi-bus-front-fill"></i>
+                                        </div>
+                                    </div>
+                                    <div class="vb-cat-value" id="vbBusesCount">0</div>
+                                    <div class="vb-cat-sub text-warning fw-semibold d-flex justify-content-between align-items-center">
+                                        <span>Public Transit Fleet</span>
+                                        <span id="vbBusesPct">0.0%</span>
+                                    </div>
+                                </div>
+                                <div class="vb-progress-bar-wrap">
+                                    <div class="vb-progress-bar bg-warning" id="vbBusesBar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Heavy Trucks -->
+                        <div class="col-6 col-lg-3">
+                            <div class="vb-cat-card cat-trucks">
+                                <div>
+                                    <div class="vb-cat-header">
+                                        <span class="vb-cat-title">Heavy Trucks</span>
+                                        <div class="vb-cat-icon icon-trucks">
+                                            <i class="bi bi-truck"></i>
+                                        </div>
+                                    </div>
+                                    <div class="vb-cat-value" id="vbTrucksCount">0</div>
+                                    <div class="vb-cat-sub text-danger fw-semibold d-flex justify-content-between align-items-center">
+                                        <span>Commercial Freight</span>
+                                        <span id="vbTrucksPct">0.0%</span>
+                                    </div>
+                                </div>
+                                <div class="vb-progress-bar-wrap">
+                                    <div class="vb-progress-bar bg-danger" id="vbTrucksBar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row: Distribution Doughnut & Cross-Junction Bar Chart -->
+                    <div class="row g-4 mb-4">
+                        <!-- Doughnut Distribution Chart -->
+                        <div class="col-12 col-lg-5">
+                            <div class="vb-card h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <div>
+                                        <h5 class="fw-bold mb-0 text-primary-theme">Fleet Category Share</h5>
+                                        <p class="text-muted small mb-0">Percentage distribution of vehicle categories</p>
+                                    </div>
+                                    <span class="badge theme-badge-subtle">Doughnut</span>
+                                </div>
+                                <div class="vb-chart-box">
+                                    <canvas id="vbDistributionChart"></canvas>
+                                </div>
+                                <div class="text-center mt-3 pt-2 border-top">
+                                    <span class="text-muted small" id="vbCurrentDateLabel">Complete Sensor History</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grouped Bar Chart Comparing Junctions -->
+                        <div class="col-12 col-lg-7">
+                            <div class="vb-card h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <div>
+                                        <h5 class="fw-bold mb-0 text-primary-theme">Cross-Junction Vehicle Comparison</h5>
+                                        <p class="text-muted small mb-0">Vehicle category distribution across all regional corridors</p>
+                                    </div>
+                                    <span class="badge theme-badge-subtle">Multi-Bar</span>
+                                </div>
+                                <div class="vb-bar-chart-box">
+                                    <canvas id="vbComparisonBarChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Historical Observations Table -->
+                    <div class="vb-card mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <div>
+                                <h5 class="fw-bold mb-0 text-primary-theme">Junction Fleet Composition Register</h5>
+                                <p class="text-muted small mb-0">Specific vehicle category counts and local fleet share per junction</p>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill" id="vbTableCountBadge">
+                                0 Records
+                            </span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table vb-table table-hover align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Junction / Corridor</th>
+                                        <th>Vehicle Category</th>
+                                        <th class="d-none d-md-table-cell">Classification Label</th>
+                                        <th>Observed Count</th>
+                                        <th>Local Fleet Share (%)</th>
+                                        <th>Junction Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vbTableBody">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                                            Loading vehicle breakdown data...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Missing Categories Disclosure Panel -->
+                    <div id="vbUntrackedContainer"></div>
+
+                    <!-- Data Source & Transparency Card -->
+                    <div class="vb-source-card mt-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-check text-success fs-6"></i>
+                            <span id="vbSourceLabel" class="fw-semibold text-primary-theme">
+                                Data Source: Calibrated Induction Loop & Roadway Telemetry (ml/data/traffic_data.csv)
+                            </span>
+                        </div>
+                        <div id="vbNoticeLabel" class="small text-muted">
+                            Vehicle counts are gathered from physical induction loop signatures. No automated CCTV computer vision recognition is used or claimed.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ROW: LIVE TRAFFIC OVERVIEW (ROAD CARDS) -->
+                <section class="live-overview-section mb-4" id="live-overview-section">
+                    <div class="card main-card shadow-sm border-0">
+                        <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="section-icon-badge bg-info-subtle text-info">
+                                            <i class="bi bi-broadcast-pin"></i>
+                                        </div>
+                                        <h4 class="card-title fw-bold mb-0">Live Traffic Overview</h4>
+                                    </div>
+                                    <p class="text-muted small mb-0">Real-time road corridor status, vehicle speeds, and volume counts.</p>
+                                </div>
+                                <button class="btn btn-sm btn-light border px-3 rounded-pill" onclick="refreshLiveRoadStatus()">
+                                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3 g-lg-4" id="roadCardsContainer">
+                                
+                                <!-- Road 1: Anna Salai -->
+                                <div class="col-12 col-sm-6 col-xl-3">
+                                    <div class="road-status-card p-3 rounded-4 border h-100 position-relative border-danger-subtle">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h5 class="fw-bold text-primary-theme mb-0">Anna Salai</h5>
+                                                <span class="text-muted smaller">Central Corridor</span>
+                                            </div>
+                                            <span class="badge bg-danger rounded-pill px-3 py-1 fw-bold">HIGH</span>
+                                        </div>
+                                        <div class="my-3">
+                                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                                <span>Speed: <strong class="text-primary-theme">18 km/h</strong></span>
+                                                <span>Vehicles: <strong class="text-primary-theme">1,520/hr</strong></span>
+                                            </div>
+                                            <div class="progress" style="height: 6px;">
+                                                <div class="progress-bar bg-danger" style="width: 88%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 smaller text-danger">
+                                            <i class="bi bi-circle-fill text-danger smaller"></i>
+                                            <span>Heavy bottleneck near Gemini junction</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Road 2: OMR -->
+                                <div class="col-12 col-sm-6 col-xl-3">
+                                    <div class="road-status-card p-3 rounded-4 border h-100 position-relative border-warning-subtle">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h5 class="fw-bold text-primary-theme mb-0">OMR</h5>
+                                                <span class="text-muted smaller">IT Expressway</span>
+                                            </div>
+                                            <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold">MODERATE</span>
+                                        </div>
+                                        <div class="my-3">
+                                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                                <span>Speed: <strong class="text-primary-theme">31 km/h</strong></span>
+                                                <span>Vehicles: <strong class="text-primary-theme">980/hr</strong></span>
+                                            </div>
+                                            <div class="progress" style="height: 6px;">
+                                                <div class="progress-bar bg-warning" style="width: 55%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 smaller text-warning-emphasis">
+                                            <i class="bi bi-circle-fill text-warning smaller"></i>
+                                            <span>Moderate flow near Sholinganallur</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Road 3: ECR -->
+                                <div class="col-12 col-sm-6 col-xl-3">
+                                    <div class="road-status-card p-3 rounded-4 border h-100 position-relative border-success-subtle">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h5 class="fw-bold text-primary-theme mb-0">ECR</h5>
+                                                <span class="text-muted smaller">East Coast Road</span>
+                                            </div>
+                                            <span class="badge bg-success rounded-pill px-3 py-1 fw-bold">LOW</span>
+                                        </div>
+                                        <div class="my-3">
+                                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                                <span>Speed: <strong class="text-primary-theme">48 km/h</strong></span>
+                                                <span>Vehicles: <strong class="text-primary-theme">620/hr</strong></span>
+                                            </div>
+                                            <div class="progress" style="height: 6px;">
+                                                <div class="progress-bar bg-success" style="width: 25%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 smaller text-success">
+                                            <i class="bi bi-circle-fill text-success smaller"></i>
+                                            <span>Free flowing coastal highway</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Road 4: Mount Road -->
+                                <div class="col-12 col-sm-6 col-xl-3">
+                                    <div class="road-status-card p-3 rounded-4 border h-100 position-relative border-danger-subtle">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <h5 class="fw-bold text-primary-theme mb-0">Mount Road</h5>
+                                                <span class="text-muted smaller">Inner Radial Sector</span>
+                                            </div>
+                                            <span class="badge bg-danger rounded-pill px-3 py-1 fw-bold">HIGH</span>
+                                        </div>
+                                        <div class="my-3">
+                                            <div class="d-flex justify-content-between small text-muted mb-1">
+                                                <span>Speed: <strong class="text-primary-theme">20 km/h</strong></span>
+                                                <span>Vehicles: <strong class="text-primary-theme">1,430/hr</strong></span>
+                                            </div>
+                                            <div class="progress" style="height: 6px;">
+                                                <div class="progress-bar bg-danger" style="width: 82%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 smaller text-danger">
+                                            <i class="bi bi-circle-fill text-danger smaller"></i>
+                                            <span>Heavy density at Guindy flyover</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ROW: INTERACTIVE TRAFFIC MAP PLACEHOLDER & CONGESTION ALERTS -->
+                <div class="row g-4 mb-4">
+                    
+                    <!-- Traffic Map Placeholder -->
+                    <div class="col-12 col-xl-8" id="map-section">
+                        <div class="card main-card shadow-sm border-0 h-100">
+                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <div class="section-icon-badge bg-primary-subtle text-primary">
+                                                <i class="bi bi-map-fill"></i>
+                                            </div>
+                                            <h4 class="card-title fw-bold mb-0">Traffic Map</h4>
+                                        </div>
+                                        <p class="text-muted small mb-0">Interactive visual traffic corridor representation.</p>
+                                    </div>
+                                    <div class="map-badges d-flex gap-2">
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle smaller">● Green: Low</span>
+                                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle smaller">● Yellow: Moderate</span>
+                                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle smaller">● Red: High</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-4">
+                                
+                                <!-- Realistic Simulated Map Frame -->
+                                <div class="simulated-map-container position-relative rounded-4 overflow-hidden">
+                                    
+                                    <!-- Map Background Grid & Vector Corridors -->
+                                    <svg class="map-vector-svg" viewBox="0 0 800 450" preserveAspectRatio="none">
+                                        <defs>
+                                            <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" />
+                                            </pattern>
+                                            <filter id="redGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                                <feMerge>
+                                                    <feMergeNode in="blur" />
+                                                    <feMergeNode in="SourceGraphic" />
+                                                </feMerge>
+                                            </filter>
+                                            <filter id="yellowGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                                                <feMerge>
+                                                    <feMergeNode in="blur" />
+                                                    <feMergeNode in="SourceGraphic" />
+                                                </feMerge>
+                                            </filter>
+                                            <filter id="greenGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                                <feGaussianBlur stdDeviation="2" result="blur" />
+                                                <feMerge>
+                                                    <feMergeNode in="blur" />
+                                                    <feMergeNode in="SourceGraphic" />
+                                                </feMerge>
+                                            </filter>
+                                        </defs>
+
+                                        <!-- Map Base Grid -->
+                                        <rect width="100%" height="100%" fill="#0d1b2a" />
+                                        <rect width="100%" height="100%" fill="url(#mapGrid)" />
+
+                                        <!-- Minor Arteries (Dim) -->
+                                        <path d="M 50 120 L 750 140" stroke="#1f3148" stroke-width="4" fill="none" stroke-dasharray="6,6" />
+                                        <path d="M 80 340 L 720 320" stroke="#1f3148" stroke-width="4" fill="none" stroke-dasharray="6,6" />
+                                        <path d="M 200 30 L 220 420" stroke="#1f3148" stroke-width="3" fill="none" />
+                                        <path d="M 620 20 L 590 430" stroke="#1f3148" stroke-width="3" fill="none" />
+
+                                        <!-- Corridors with Traffic State Colors -->
+                                        <!-- Anna Salai Corridor (High - Red Glowing) -->
+                                        <path d="M 120 80 Q 300 220 480 250 T 700 290" stroke="#ef4444" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#redGlow)" class="traffic-corridor-flow-red" />
+
+                                        <!-- OMR IT Corridor (Moderate - Yellow Glowing) -->
+                                        <path d="M 480 250 Q 520 340 580 430" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#yellowGlow)" class="traffic-corridor-flow-yellow" />
+
+                                        <!-- ECR Highway (Low - Green Glowing) -->
+                                        <path d="M 700 290 Q 740 360 760 440" stroke="#10b981" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#greenGlow)" class="traffic-corridor-flow-green" />
+
+                                        <!-- Mount Road Radial (High - Red Glowing) -->
+                                        <path d="M 120 80 L 150 400" stroke="#ef4444" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#redGlow)" />
+
+                                        <!-- Inner Ring Connector (Low - Green) -->
+                                        <path d="M 300 165 Q 400 80 580 90" stroke="#10b981" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#greenGlow)" />
+                                    </svg>
+
+                                    <!-- Interactive Location Markers Overlay -->
+                                    <!-- Marker 1: Anna Salai -->
+                                    <div class="map-marker-pin pin-red" style="top: 24%; left: 24%;" data-bs-toggle="tooltip" title="Anna Salai: HIGH Congestion (18 km/h)">
+                                        <div class="pin-radar"></div>
+                                        <div class="pin-dot"></div>
+                                        <div class="pin-label">Anna Salai (18 km/h)</div>
+                                    </div>
+
+                                    <!-- Marker 2: OMR Tech Park -->
+                                    <div class="map-marker-pin pin-yellow" style="top: 68%; left: 66%;" data-bs-toggle="tooltip" title="OMR Corridor: MODERATE (31 km/h)">
+                                        <div class="pin-radar"></div>
+                                        <div class="pin-dot"></div>
+                                        <div class="pin-label">OMR Expressway</div>
+                                    </div>
+
+                                    <!-- Marker 3: ECR Coastal -->
+                                    <div class="map-marker-pin pin-green" style="top: 75%; left: 88%;" data-bs-toggle="tooltip" title="ECR: LOW (48 km/h)">
+                                        <div class="pin-radar"></div>
+                                        <div class="pin-dot"></div>
+                                        <div class="pin-label">ECR Coastal</div>
+                                    </div>
+
+                                    <!-- Marker 4: Guindy Central Hub -->
+                                    <div class="map-marker-pin pin-red" style="top: 52%; left: 56%;" data-bs-toggle="tooltip" title="Mount Road / Guindy Junction">
+                                        <div class="pin-radar"></div>
+                                        <div class="pin-dot"></div>
+                                        <div class="pin-label">Mount Road Junction</div>
+                                    </div>
+
+                                    <!-- Floating Overlay Banner -->
+                                    <div class="map-floating-overlay d-flex align-items-center justify-content-between px-3 py-2 rounded-3">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="bi bi-info-circle-fill text-info"></i>
+                                            <span class="smaller fw-medium text-light"><strong>Interactive Traffic Map</strong> &bull; Map integration will be added in the next phase.</span>
+                                        </div>
+                                        <div class="d-flex gap-1">
+                                            <button class="btn btn-xs btn-dark-glass" onclick="simulateMapZoom('in')" title="Zoom In"><i class="bi bi-plus-lg"></i></button>
+                                            <button class="btn btn-xs btn-dark-glass" onclick="simulateMapZoom('out')" title="Zoom Out"><i class="bi bi-dash-lg"></i></button>
+                                            <button class="btn btn-xs btn-dark-glass" onclick="toggleMapHeatmap()" id="btnToggleHeatmap" title="Toggle Heatmap"><i class="bi bi-layers-fill"></i></button>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Congestion Alerts Section -->
+                    <div class="col-12 col-xl-4" id="alerts-section">
+                        <div class="card main-card shadow-sm border-0 h-100">
+                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="section-icon-badge bg-danger-subtle text-danger">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                        </div>
+                                        <h4 class="card-title fw-bold mb-0">Recent Congestion Alerts</h4>
+                                    </div>
+                                    <span class="badge bg-danger-subtle text-danger rounded-pill" id="activeAlertBadge">3 Active</span>
+                                </div>
+                                <p class="text-muted small mb-0">Real-time incident & slowdown updates.</p>
+                            </div>
+                            <div class="card-body p-4">
+                                
+                                <div class="alerts-feed-list" id="alertsContainer">
+                                    
+                                    <!-- Alert 1: High -->
+                                    <div class="alert-feed-item alert-high p-3 rounded-3 mb-3 border position-relative" id="alert-1">
+                                        <div class="d-flex gap-3">
+                                            <div class="alert-icon-box text-danger">
+                                                <i class="bi bi-exclamation-octagon-fill fs-4"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <span class="badge bg-danger text-white rounded-pill smaller">HIGH</span>
+                                                    <span class="smaller text-muted">5 minutes ago</span>
+                                                </div>
+                                                <h6 class="fw-bold text-primary-theme mb-1">Heavy congestion detected on Anna Salai</h6>
+                                                <p class="smaller text-muted mb-0">Vehicle volume spiked 35% above average near Gemini junction.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Alert 2: Medium -->
+                                    <div class="alert-feed-item alert-medium p-3 rounded-3 mb-3 border position-relative" id="alert-2">
+                                        <div class="d-flex gap-3">
+                                            <div class="alert-icon-box text-warning-emphasis">
+                                                <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <span class="badge bg-warning text-dark rounded-pill smaller">MEDIUM</span>
+                                                    <span class="smaller text-muted">12 minutes ago</span>
+                                                </div>
+                                                <h6 class="fw-bold text-primary-theme mb-1">Traffic increasing near OMR</h6>
+                                                <p class="smaller text-muted mb-0">Gradual queue formation near Tidel Park IT corridor.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Alert 3: Low / Normal -->
+                                    <div class="alert-feed-item alert-low p-3 rounded-3 mb-2 border position-relative" id="alert-3">
+                                        <div class="d-flex gap-3">
+                                            <div class="alert-icon-box text-success">
+                                                <i class="bi bi-check-circle-fill fs-4"></i>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <span class="badge bg-success text-white rounded-pill smaller">LOW</span>
+                                                    <span class="smaller text-muted">25 minutes ago</span>
+                                                </div>
+                                                <h6 class="fw-bold text-primary-theme mb-1">Traffic flow normal on ECR</h6>
+                                                <p class="smaller text-muted mb-0">Vehicles moving smoothly at ~48 km/h.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="mt-3 text-center">
+                                    <button class="btn btn-sm btn-link text-decoration-none smaller fw-semibold" onclick="simulateNewAlert()">
+                                        <i class="bi bi-plus-circle me-1"></i>Simulate Incoming Alert
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SECTION: HISTORICAL TRAFFIC DATA TABLE -->
+                <section class="historical-section mb-4" id="historical-section">
+                    <div class="card main-card shadow-sm border-0">
+                        <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="section-icon-badge bg-primary-subtle text-primary">
+                                            <i class="bi bi-clock-history"></i>
+                                        </div>
+                                        <h4 class="card-title fw-bold mb-0">Historical Traffic Data</h4>
+                                    </div>
+                                    <p class="text-muted small mb-0">Search, filter, and review historical multi-sensor traffic logs.</p>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="exportHistoricalData()">
+                                        <i class="bi bi-download me-1"></i>Export CSV
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-body p-4">
+                            
+                            <!-- Search & Filter Controls Bar -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-5">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                        <input type="text" class="form-control border-start-0" id="tableSearchInput" placeholder="Search by date, time, location, weather...">
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <select class="form-select" id="tableFilterLocation">
+                                        <option value="ALL">All Locations</option>
+                                        <option value="Anna Salai">Anna Salai</option>
+                                        <option value="OMR">OMR</option>
+                                        <option value="ECR">ECR</option>
+                                        <option value="Mount Road">Mount Road</option>
+                                        <option value="Guindy">Guindy</option>
+                                        <option value="Velachery">Velachery</option>
+                                    </select>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <select class="form-select" id="tableFilterCongestion">
+                                        <option value="ALL">All Congestion Levels</option>
+                                        <option value="LOW">Low</option>
+                                        <option value="MODERATE">Moderate</option>
+                                        <option value="HIGH">High</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-1 d-flex align-items-center">
+                                    <button class="btn btn-light border w-100" onclick="resetTableFilters()" title="Reset Filters">
+                                        <i class="bi bi-arrow-counterclockwise"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Responsive Data Table -->
+                            <div class="table-responsive rounded-3 border">
+                                <table class="table table-hover align-middle mb-0 custom-traffic-table" id="historicalTable">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col" class="cursor-pointer" onclick="sortTable(0)">Date <i class="bi bi-arrow-down-up smaller text-muted ms-1"></i></th>
+                                            <th scope="col" class="cursor-pointer" onclick="sortTable(1)">Time <i class="bi bi-arrow-down-up smaller text-muted ms-1"></i></th>
+                                            <th scope="col" class="cursor-pointer" onclick="sortTable(2)">Location <i class="bi bi-arrow-down-up smaller text-muted ms-1"></i></th>
+                                            <th scope="col" class="cursor-pointer" onclick="sortTable(3)">Vehicle Count <i class="bi bi-arrow-down-up smaller text-muted ms-1"></i></th>
+                                            <th scope="col" class="cursor-pointer" onclick="sortTable(4)">Average Speed <i class="bi bi-arrow-down-up smaller text-muted ms-1"></i></th>
+                                            <th scope="col">Weather</th>
+                                            <th scope="col">Congestion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historicalTableBody">
+                                        <!-- Table Rows will be rendered dynamically by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Pagination and Count Indicator -->
+                            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mt-3">
+                                <div class="smaller text-muted" id="tablePaginationInfo">
+                                    Showing 1 to 6 of 12 entries
+                                </div>
+                                <nav aria-label="Table pagination">
+                                    <ul class="pagination pagination-sm mb-0" id="tablePaginationNav">
+                                        <!-- Pagination dynamically rendered -->
+                                    </ul>
+                                </nav>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="app-footer py-4 border-top">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="row align-items-center g-3">
+                        <div class="col-md-6 text-center text-md-start">
+                            <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 mb-1">
+                                <div class="brand-logo-footer">
+                                    <i class="bi bi-cpu-fill text-primary"></i>
+                                    <strong class="text-dark">SmartTraffic AI</strong>
+                                </div>
+                                <span class="badge bg-primary-subtle text-primary smaller">v2.4</span>
+                            </div>
+                            <p class="text-muted smaller mb-0">AI-powered traffic prediction and intelligent mobility.</p>
+                        </div>
+                        <div class="col-md-6 text-center text-md-end">
+                            <p class="text-muted smaller mb-0">&copy; 2026 SmartTraffic AI</p>
+                            <span class="text-muted smaller">Intelligent Urban Traffic Analytics &bull; Frontend Demonstration</span>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- MODAL: ALTERNATIVE ROUTES MODAL -->
+    <div class="modal fade" id="alternativeRoutesModal" tabindex="-1" aria-labelledby="alternativeRoutesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <div>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 smaller mb-1">
+                            <i class="bi bi-shuffle me-1"></i>Multi-Route Evaluation
+                        </span>
+                        <h5 class="modal-title fw-bold" id="alternativeRoutesModalLabel">Alternative Routes: Anna Salai &rarr; Guindy</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-3">AI evaluates real-time congestion weights, traffic light cycles, and road capacities to rank optimal paths.</p>
+
+                    <div class="row g-3">
+                        <!-- Option 1: AI Best -->
+                        <div class="col-12">
+                            <div class="p-3 rounded-3 border border-success bg-success-subtle bg-opacity-25 route-modal-item">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-success text-white px-2 py-1 rounded-pill smaller">
+                                        <i class="bi bi-trophy-fill me-1"></i>Rank #1 (Fastest)
+                                    </span>
+                                    <span class="fw-bold text-success">24 mins (Save 18 mins)</span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">OMR Expressway &rarr; Velachery Radial Road</h6>
+                                <p class="smaller text-muted mb-2">Via Taramani Link Rd &bull; Distance: 13.8 km &bull; Avg Speed: 36 km/h &bull; Smooth flow</p>
+                                <button class="btn btn-sm btn-success px-3 rounded-pill" onclick="selectRouteToast('OMR -> Velachery')">
+                                    <i class="bi bi-check2 me-1"></i>Select This Route
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Option 2: Second Alternative -->
+                        <div class="col-12">
+                            <div class="p-3 rounded-3 border bg-light route-modal-item">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-primary text-white px-2 py-1 rounded-pill smaller">Rank #2</span>
+                                    <span class="fw-bold text-primary">31 mins (Save 11 mins)</span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">Kotturpuram Bridge &rarr; Sardar Patel Road</h6>
+                                <p class="smaller text-muted mb-2">Via Gandhi Mandapam Rd &bull; Distance: 11.2 km &bull; Avg Speed: 28 km/h &bull; Moderate bottleneck at IIT Gate</p>
+                                <button class="btn btn-sm btn-outline-primary px-3 rounded-pill" onclick="selectRouteToast('Kotturpuram Bridge -> Sardar Patel')">
+                                    Select This Route
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Option 3: Primary Congested -->
+                        <div class="col-12">
+                            <div class="p-3 rounded-3 border bg-light route-modal-item opacity-75">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-danger text-white px-2 py-1 rounded-pill smaller">Original Route (Congested)</span>
+                                    <span class="fw-bold text-danger">42 mins</span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">Direct Anna Salai Arterial</h6>
+                                <p class="smaller text-muted mb-0">Direct route &bull; Distance: 9.8 km &bull; Avg Speed: 18 km/h &bull; Heavy bottleneck near Nandanam</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SETTINGS MODAL -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold" id="settingsModalLabel"><i class="bi bi-sliders me-2 text-primary"></i>AI Engine Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Prediction Algorithm Core</label>
+                        <select class="form-select">
+                            <option selected>LSTM-CNN Hybrid Model (Default)</option>
+                            <option>Spatial Graph Neural Network (GNN)</option>
+                            <option>Random Forest Ensemble</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Sensor Telemetry Polling Rate</label>
+                        <select class="form-select">
+                            <option selected>Real-Time (5 seconds mock)</option>
+                            <option>30 seconds</option>
+                            <option>1 minute</option>
+                        </select>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="weatherAlertsToggle" checked>
+                        <label class="form-check-label small" for="weatherAlertsToggle">Enable automatic weather-correlated congestion alerts</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="soundAlertsToggle">
+                        <label class="form-check-label small" for="soundAlertsToggle">Play audio chime on Critical High Congestion</label>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal" onclick="showGenericToast('Settings updated successfully!')">Save Preferences</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: OPERATOR PROFILE MODAL -->
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold" id="profileModalLabel"><i class="bi bi-person-badge me-2 text-primary"></i>Operator Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <div class="avatar-circle mx-auto mb-3" style="width: 70px; height: 70px; font-size: 1.6rem;">
+                        <span>ST</span>
+                    </div>
+                    <h5 class="fw-bold mb-1">Traffic Control Lead Analyst</h5>
+                    <p class="text-muted smaller mb-3">Department of Intelligent Urban Transportation</p>
+                    <div class="row g-2 text-start small border rounded-3 p-3 bg-light">
+                        <div class="col-6 text-muted">Role:</div>
+                        <div class="col-6 fw-semibold text-end">System Administrator</div>
+                        <div class="col-6 text-muted">Active Node:</div>
+                        <div class="col-6 fw-semibold text-end text-success">Online &bull; Chennai Hub</div>
+                        <div class="col-6 text-muted">Model Version:</div>
+                        <div class="col-6 fw-semibold text-end">SmartTraffic v2.4</div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER FOR NOTIFICATIONS -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+        <div id="appToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2" id="toastMessage">
+                    <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                    <span>Notification message here</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    
+    <!-- Custom Application Logic -->
+    <script src="js/script.js"></script>
+    <script src="js/junction_analysis.js"></script>
+    <script src="js/traffic_classification.js"></script>
+    <script src="js/vehicle_breakdown.js"></script>
+
+</body>
+</html>

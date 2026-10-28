@@ -1,0 +1,22 @@
+{
+  "model_name": "Zero-shot Traffic Accident Detection",
+  "architecture": "Farneback Optical Flow + CLIP ViT-B/32",
+  "version": "1.0.0",
+  "fps": 30,
+  "optical_flow": {
+    "pyr_scale": 0.5,
+    "levels": 3,
+    "winsize": 15,
+    "iterations": 3,
+    "poly_n": 5,
+    "poly_sigma": 1.2
+  },
+  "detection_threshold": 25.0,
+  "classes": [
+    "Normal Traffic Flow",
+    "Vehicle Collision",
+    "Pedestrian Incident",
+    "Vehicle Rollover",
+    "Stalled Vehicle Hazard"
+  ]
+}

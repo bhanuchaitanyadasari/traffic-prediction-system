@@ -7,6 +7,7 @@ Ensures ML model exists, runs tests, and launches FastAPI server.
 
 import os
 import sys
+# pyrefly: ignore[missing-import]
 import uvicorn
 
 def main():

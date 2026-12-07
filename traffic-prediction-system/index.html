@@ -67,78 +67,78 @@
             <nav class="sidebar-nav">
                 <ul class="nav-list">
                     <li class="nav-item">
-                        <a href="#dashboard" class="nav-link active" data-nav="dashboard">
+                        <a href="#/dashboard" class="nav-link active" data-nav="dashboard">
                             <i class="bi bi-grid-1x2-fill nav-icon"></i>
                             <span>Dashboard</span>
                             <span class="nav-badge">Live</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#prediction-section" class="nav-link" data-nav="prediction">
+                        <a href="#/prediction" class="nav-link" data-nav="prediction">
                             <i class="bi bi-magic nav-icon"></i>
                             <span>Traffic Prediction</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#classification-section" class="nav-link" data-nav="classification">
+                        <a href="#/classification" class="nav-link" data-nav="classification">
                             <i class="bi bi-tags-fill nav-icon"></i>
                             <span>Traffic Classification</span>
                             <span class="nav-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">New</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#analytics-section" class="nav-link" data-nav="analytics">
+                        <a href="#/analytics" class="nav-link" data-nav="analytics">
                             <i class="bi bi-graph-up-arrow nav-icon"></i>
                             <span>Traffic Analytics</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#junction-analysis-section" class="nav-link" data-nav="junction-analysis">
+                        <a href="#/junction-analysis" class="nav-link" data-nav="junction-analysis">
                             <i class="bi bi-diagram-3-fill nav-icon"></i>
                             <span>Junction Analysis</span>
                             <span class="nav-badge" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">New</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#vehicle-breakdown-section" class="nav-link" data-nav="vehicle-breakdown">
+                        <a href="#/vehicle-breakdown" class="nav-link" data-nav="vehicle-breakdown">
                             <i class="bi bi-truck-front-fill nav-icon"></i>
                             <span>Vehicle Breakdown</span>
                             <span class="nav-badge" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">New</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#live-overview-section" class="nav-link" data-nav="overview">
+                        <a href="#/overview" class="nav-link" data-nav="overview">
                             <i class="bi bi-broadcast-pin nav-icon"></i>
                             <span>Live Road Status</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#map-section" class="nav-link" data-nav="map">
+                        <a href="#/map" class="nav-link" data-nav="map">
                             <i class="bi bi-map-fill nav-icon"></i>
                             <span>Traffic Map</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#alerts-section" class="nav-link" data-nav="alerts">
+                        <a href="#/alerts" class="nav-link" data-nav="alerts">
                             <i class="bi bi-exclamation-triangle-fill nav-icon"></i>
                             <span>Congestion Alerts</span>
                             <span class="badge bg-danger rounded-pill ms-auto" id="sidebarAlertCount">3</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#routes-section" class="nav-link" data-nav="routes">
+                        <a href="#/routes" class="nav-link" data-nav="routes">
                             <i class="bi bi-signpost-split-fill nav-icon"></i>
                             <span>Route Recommendation</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#historical-section" class="nav-link" data-nav="historical">
+                        <a href="#/historical" class="nav-link" data-nav="historical">
                             <i class="bi bi-clock-history nav-icon"></i>
                             <span>Historical Data</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#settingsModal" class="nav-link" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                        <a href="#/settings" class="nav-link" data-nav="settings">
                             <i class="bi bi-gear-fill nav-icon"></i>
                             <span>Settings</span>
                         </a>
@@ -167,61 +167,73 @@
             <!-- TOP NAVBAR -->
             <header class="app-topbar sticky-top">
                 <div class="container-fluid px-3 px-lg-4">
-                    <div class="d-flex align-items-center justify-content-between py-2">
+                    <div class="d-flex align-items-center justify-content-between w-100 py-1">
                         
                         <!-- Left: Sidebar Toggle & Page Title -->
-                        <div class="d-flex align-items-center gap-3">
-                            <button class="btn btn-icon sidebar-toggle d-lg-none" id="openSidebarBtn" aria-label="Toggle Navigation">
+                        <div class="d-flex align-items-center gap-3 min-w-0 me-3">
+                            <button class="btn btn-icon sidebar-toggle d-lg-none flex-shrink-0" id="openSidebarBtn" aria-label="Toggle Navigation">
                                 <i class="bi bi-list fs-4"></i>
                             </button>
-                            <div>
+                            <div class="topbar-title-wrap">
                                 <h1 class="topbar-title mb-0">Traffic Prediction Dashboard</h1>
-                                <span class="topbar-subtitle d-none d-md-inline text-muted">Intelligent urban mobility monitoring & forecasting</span>
+                                <span class="topbar-subtitle d-none d-xl-inline text-muted">Intelligent urban mobility monitoring & forecasting</span>
                             </div>
                         </div>
 
                         <!-- Right: Search, Status, Notifications & Profile -->
-                        <div class="d-flex align-items-center gap-2 gap-md-3">
+                        <div class="topbar-actions flex-shrink-0">
                             
+                            <!-- Topbar Active City Quick Switcher -->
+                            <div class="topbar-city-wrap d-none d-sm-inline-flex" title="Active City Monitoring Zone">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <select class="form-select form-select-sm topbar-city-select" id="topbarCitySelector" aria-label="Select City">
+                                    <option value="Chennai" selected>Chennai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Coimbatore">Coimbatore</option>
+                                    <option value="Madurai">Madurai</option>
+                                </select>
+                            </div>
+
                             <!-- Search Bar -->
-                            <div class="search-box d-none d-sm-block">
+                            <div class="search-box d-none d-lg-block">
                                 <i class="bi bi-search search-icon"></i>
                                 <input type="text" class="form-control form-control-sm search-input" id="globalSearchInput" placeholder="Search road, sector...">
                             </div>
 
                             <!-- System Status Indicator -->
-                            <div class="status-indicator-pill d-none d-md-flex align-items-center gap-2">
+                            <div class="status-indicator-pill d-none d-md-inline-flex align-items-center" id="topbarStatusPill" title="System Online • ML Backend (Port 8000)">
                                 <span class="status-dot"></span>
                                 <span class="status-label">System Online</span>
                             </div>
 
                             <!-- Notification Dropdown -->
                             <div class="dropdown">
-                                <button class="btn btn-icon position-relative" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <i class="bi bi-bell-fill fs-5 text-secondary"></i>
+                                <button class="btn topbar-icon-btn position-relative" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Live Alerts">
+                                    <i class="bi bi-bell-fill fs-6 text-secondary"></i>
                                     <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle notification-pulse"></span>
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-end shadow-lg notification-dropdown-menu p-2" aria-labelledby="notificationDropdown">
                                     <div class="d-flex align-items-center justify-content-between px-2 py-1 border-bottom">
                                         <span class="fw-bold fs-6">Live Alerts</span>
-                                        <span class="badge bg-primary-subtle text-primary">3 New</span>
+                                        <span class="badge bg-primary-subtle text-primary" id="navbarAlertCount">3 New</span>
                                     </div>
-                                    <div class="notification-items-list mt-2">
-                                        <a href="#alerts-section" class="dropdown-item d-flex gap-2 p-2 rounded-2">
+                                    <div class="notification-items-list mt-2" id="navbarNotificationList">
+                                        <a href="#/alerts" onclick="navigateToPage('alerts'); return false;" class="dropdown-item d-flex gap-2 p-2 rounded-2">
                                             <i class="bi bi-exclamation-octagon-fill text-danger fs-5"></i>
                                             <div>
                                                 <div class="fw-semibold small">Heavy Congestion on Anna Salai</div>
                                                 <div class="text-muted smaller">5 minutes ago</div>
                                             </div>
                                         </a>
-                                        <a href="#alerts-section" class="dropdown-item d-flex gap-2 p-2 rounded-2">
+                                        <a href="#/alerts" onclick="navigateToPage('alerts'); return false;" class="dropdown-item d-flex gap-2 p-2 rounded-2">
                                             <i class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>
                                             <div>
                                                 <div class="fw-semibold small">Traffic Surge near OMR Corridor</div>
                                                 <div class="text-muted smaller">12 minutes ago</div>
                                             </div>
                                         </a>
-                                        <a href="#alerts-section" class="dropdown-item d-flex gap-2 p-2 rounded-2">
+                                        <a href="#/alerts" onclick="navigateToPage('alerts'); return false;" class="dropdown-item d-flex gap-2 p-2 rounded-2">
                                             <i class="bi bi-info-circle-fill text-info fs-5"></i>
                                             <div>
                                                 <div class="fw-semibold small">ECR Highway Flow Normal</div>
@@ -230,13 +242,13 @@
                                         </a>
                                     </div>
                                     <div class="border-top pt-2 mt-1 text-center">
-                                        <a href="#alerts-section" class="smaller fw-bold text-primary text-decoration-none">View All Alerts</a>
+                                        <a href="#/alerts" onclick="navigateToPage('alerts'); return false;" class="smaller fw-bold text-primary text-decoration-none">View All Alerts</a>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Global Theme Switcher -->
-                            <div class="theme-switcher-wrapper">
+                            <div class="theme-switcher-wrapper d-inline-flex align-items-center">
                                 <button class="theme-toggle-btn" 
                                         id="themeToggleBtn" 
                                         type="button" 
@@ -258,20 +270,20 @@
 
                             <!-- User Profile Section -->
                             <div class="dropdown">
-                                <button class="btn profile-button d-flex align-items-center gap-2 p-1 pe-2" data-bs-toggle="dropdown" aria-expanded="false">
+                                <button class="btn profile-button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <div class="avatar-circle">
                                         <span>ST</span>
                                     </div>
                                     <div class="d-none d-lg-block text-start">
                                         <div class="fw-bold small user-name">Traffic Control</div>
-                                        <div class="text-muted smaller">Lead Analyst</div>
+                                        <div class="text-muted smaller" style="font-size: 0.72rem;">Lead Analyst</div>
                                     </div>
-                                    <i class="bi bi-chevron-down smaller text-muted d-none d-lg-inline"></i>
+                                    <i class="bi bi-chevron-down smaller text-muted d-none d-lg-inline ms-1"></i>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                                     <li><h6 class="dropdown-header">Operator Session</h6></li>
                                     <li><a class="dropdown-item" href="#profile" data-bs-toggle="modal" data-bs-target="#profileModal"><i class="bi bi-person me-2"></i>Operator Profile</a></li>
-                                    <li><a class="dropdown-item" href="#settings" data-bs-toggle="modal" data-bs-target="#settingsModal"><i class="bi bi-sliders me-2"></i>Model Parameters</a></li>
+                                    <li><a class="dropdown-item" href="#settings" onclick="navigateToPage('settings'); return false;"><i class="bi bi-sliders me-2"></i>Model Parameters</a></li>
                                     <li><hr class="dropdown-divider"></li>
                                     <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="resetDashboardDemo()"><i class="bi bi-arrow-counterclockwise me-2"></i>Reset Demo State</a></li>
                                 </ul>
@@ -285,141 +297,356 @@
             <!-- DASHBOARD BODY CONTAINER -->
             <div class="dashboard-content container-fluid px-3 px-lg-4 py-4" id="dashboard">
                 
-                <!-- DASHBOARD HEADER / GREETING SECTION -->
-                <div class="dashboard-header-banner mb-4">
-                    <div class="row align-items-center g-3">
-                        <div class="col-lg-7">
-                            <div class="greeting-badge mb-2">
-                                <i class="bi bi-stars text-primary"></i>
-                                <span>AI Traffic Prediction Core v2.4</span>
-                            </div>
-                            <h2 class="dashboard-greeting fw-bold mb-1" id="greetingText">Good Morning 👋</h2>
-                            <p class="greeting-subtext text-muted mb-0">Predict traffic conditions before congestion happens.</p>
-                        </div>
-                        <div class="col-lg-5">
-                            <div class="d-flex flex-column flex-sm-row justify-content-lg-end align-items-sm-center gap-3">
-                                <!-- Location Selector -->
-                                <div class="location-select-wrap">
-                                    <label class="form-label smaller fw-bold text-muted mb-1 d-block"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Active City</label>
-                                    <select class="form-select select-custom" id="citySelector">
-                                        <option value="Chennai" selected>📍 Chennai</option>
-                                        <option value="Bangalore">📍 Bangalore</option>
-                                        <option value="Hyderabad">📍 Hyderabad</option>
-                                        <option value="Coimbatore">📍 Coimbatore</option>
-                                        <option value="Madurai">📍 Madurai</option>
-                                    </select>
+                <!-- FEATURE PAGE 1: DASHBOARD OVERVIEW -->
+                <div class="feature-page active" id="page-dashboard">
+                    
+                    <!-- DASHBOARD HEADER / GREETING SECTION -->
+                    <div class="dashboard-header-banner mb-4">
+                        <div class="row align-items-center g-3">
+                            <div class="col-lg-7">
+                                <div class="greeting-badge mb-2">
+                                    <i class="bi bi-stars text-primary"></i>
+                                    <span>AI Traffic Prediction Core v2.4</span>
                                 </div>
-                                <!-- Current Date Display -->
-                                <div class="date-display-badge">
-                                    <i class="bi bi-calendar3 text-primary me-2"></i>
-                                    <span id="currentDateDisplay" class="fw-semibold">Tuesday, Aug 25, 2026</span>
+                                <h2 class="dashboard-greeting fw-bold mb-1" id="greetingText">Good Morning 👋</h2>
+                                <p class="greeting-subtext text-muted mb-0">Predict traffic conditions before congestion happens.</p>
+                            </div>
+                            <div class="col-lg-5">
+                                <div class="d-flex flex-column flex-sm-row justify-content-lg-end align-items-sm-center gap-3">
+                                    <!-- Location Selector -->
+                                    <div class="location-select-wrap">
+                                        <label class="form-label smaller fw-bold text-muted mb-1 d-block"><i class="bi bi-geo-alt-fill text-danger me-1"></i>Active City</label>
+                                        <select class="form-select select-custom" id="citySelector">
+                                            <option value="Chennai" selected>📍 Chennai</option>
+                                            <option value="Bangalore">📍 Bangalore</option>
+                                            <option value="Hyderabad">📍 Hyderabad</option>
+                                            <option value="Coimbatore">📍 Coimbatore</option>
+                                            <option value="Madurai">📍 Madurai</option>
+                                        </select>
+                                    </div>
+                                    <!-- Current Date Display -->
+                                    <div class="date-display-badge">
+                                        <i class="bi bi-calendar3 text-primary me-2"></i>
+                                        <span id="currentDateDisplay" class="fw-semibold">Tuesday, Aug 25, 2026</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <!-- SUMMARY METRICS CARDS (4 Cards) -->
+                    <section class="summary-cards-section mb-4">
+                        <div class="row g-3 g-xl-4">
+                            
+                            <!-- Card 1: Current Traffic -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="stat-card stat-card-blue h-100">
+                                    <div class="stat-card-inner">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <span class="stat-title text-muted">Current Traffic</span>
+                                                <h3 class="stat-value mt-1 mb-0" id="statCurrentTraffic">1,248 <span class="stat-unit">vehicles/hr</span></h3>
+                                            </div>
+                                            <div class="stat-icon-wrapper bg-blue-light text-blue">
+                                                <i class="bi bi-car-front-fill"></i>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between stat-footer">
+                                            <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 rounded-pill" id="statTrafficStatus">
+                                                <i class="bi bi-circle-fill smaller me-1"></i>Moderate
+                                            </span>
+                                            <span class="stat-trend text-muted small"><i class="bi bi-arrow-up-right text-warning me-1"></i>Live Sensor</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Average Speed -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="stat-card stat-card-indigo h-100">
+                                    <div class="stat-card-inner">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <span class="stat-title text-muted">Average Speed</span>
+                                                <h3 class="stat-value mt-1 mb-0" id="statAvgSpeed">34 <span class="stat-unit">km/h</span></h3>
+                                            </div>
+                                            <div class="stat-icon-wrapper bg-indigo-light text-indigo">
+                                                <i class="bi bi-speedometer2"></i>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between stat-footer">
+                                            <span class="badge bg-danger-subtle text-danger fw-semibold px-2 py-1 rounded-pill" id="statSpeedStatus">
+                                                <i class="bi bi-arrow-down me-1"></i>↓ 8% from normal
+                                            </span>
+                                            <span class="stat-trend text-muted small">Avg flow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Congestion Level -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="stat-card stat-card-red h-100">
+                                    <div class="stat-card-inner">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <span class="stat-title text-muted">Congestion Level</span>
+                                                <h3 class="stat-value text-danger mt-1 mb-0" id="statCongestionLevel">HIGH</h3>
+                                            </div>
+                                            <div class="stat-icon-wrapper bg-red-light text-danger">
+                                                <i class="bi bi-cone-striped"></i>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between stat-footer">
+                                            <span class="badge bg-danger text-white fw-bold px-2 py-1 rounded-pill" id="statPeakBadge">
+                                                <i class="bi bi-clock-fill me-1"></i>Peak hour detected
+                                            </span>
+                                            <span class="stat-trend text-danger fw-semibold small">Alert High</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Prediction Accuracy -->
+                            <div class="col-12 col-sm-6 col-xl-3">
+                                <div class="stat-card stat-card-emerald h-100">
+                                    <div class="stat-card-inner">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <span class="stat-title text-muted">Prediction Accuracy</span>
+                                                <h3 class="stat-value text-success mt-1 mb-0" id="statAccuracy">94.6%</h3>
+                                            </div>
+                                            <div class="stat-icon-wrapper bg-emerald-light text-success">
+                                                <i class="bi bi-cpu"></i>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between stat-footer">
+                                            <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 rounded-pill">
+                                                <i class="bi bi-check-circle-fill me-1"></i>AI Model Accuracy
+                                            </span>
+                                            <span class="stat-trend text-muted small">Validated</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- FEATURE LAUNCHPAD: DEDICATED FEATURE PORTALS -->
+                    <div class="mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h4 class="fw-bold mb-1"><i class="bi bi-grid-fill text-primary me-2"></i>Platform Feature Centers</h4>
+                                <p class="text-muted small mb-0">Select any dedicated capability below or click the sidebar to open its dedicated view.</p>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">11 Dedicated Feature Suites</span>
+                        </div>
+
+                        <div class="launchpad-grid">
+                            <!-- 1. AI Traffic Prediction -->
+                            <div class="launchpad-card" onclick="navigateToPage('prediction')">
+                                <div class="launchpad-card-icon bg-primary-subtle text-primary">
+                                    <i class="bi bi-magic"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Traffic Prediction</h5>
+                                    <span class="badge bg-primary-subtle text-primary smaller">AI Engine</span>
+                                </div>
+                                <p class="launchpad-card-desc">Simulate volume, congestion level, and expected speed with neural inference for any date, time, and weather.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Prediction Suite</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 2. Traffic Classification -->
+                            <div class="launchpad-card" onclick="navigateToPage('classification')">
+                                <div class="launchpad-card-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">
+                                    <i class="bi bi-tags-fill"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Traffic Classification</h5>
+                                    <span class="badge bg-success-subtle text-success smaller">Random Forest</span>
+                                </div>
+                                <p class="launchpad-card-desc">Categorize corridor states into Low, Moderate, and High flows with distribution charts and scenario testing.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Classification</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 3. Traffic Analytics -->
+                            <div class="launchpad-card" onclick="navigateToPage('analytics')">
+                                <div class="launchpad-card-icon bg-info-subtle text-info">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Traffic Analytics</h5>
+                                    <span class="badge bg-info-subtle text-info smaller">Forecast Curve</span>
+                                </div>
+                                <p class="launchpad-card-desc">Hourly volume curves (6 AM - 10 PM), morning and evening peak forecasts, and historical trend curves.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Analytics</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 4. Junction Analysis -->
+                            <div class="launchpad-card" onclick="navigateToPage('junction-analysis')">
+                                <div class="launchpad-card-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">
+                                    <i class="bi bi-diagram-3-fill"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Junction Analysis</h5>
+                                    <span class="badge bg-primary-subtle text-primary smaller">Telemetry</span>
+                                </div>
+                                <p class="launchpad-card-desc">Explore cross-junction approach telemetry, directional traffic distribution, and congestion hotspot ranking.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Junction Analysis</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 5. Vehicle Breakdown -->
+                            <div class="launchpad-card" onclick="navigateToPage('vehicle-breakdown')">
+                                <div class="launchpad-card-icon" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">
+                                    <i class="bi bi-truck-front-fill"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Vehicle Breakdown</h5>
+                                    <span class="badge bg-purple-subtle smaller" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">Fleet Census</span>
+                                </div>
+                                <p class="launchpad-card-desc">Real-time proportions and counts across two-wheelers, cars, buses, and heavy commercial trucks.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Vehicle Breakdown</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 6. Live Road Status -->
+                            <div class="launchpad-card" onclick="navigateToPage('overview')">
+                                <div class="launchpad-card-icon bg-warning-subtle text-warning-emphasis">
+                                    <i class="bi bi-broadcast-pin"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Live Road Status</h5>
+                                    <span class="badge bg-warning-subtle text-warning-emphasis smaller">Edge Sensors</span>
+                                </div>
+                                <p class="launchpad-card-desc">Multi-corridor real-time speed, volume density bars, and live road conditions across urban sectors.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Road Status</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 7. Traffic Map -->
+                            <div class="launchpad-card" onclick="navigateToPage('map')">
+                                <div class="launchpad-card-icon bg-success-subtle text-success">
+                                    <i class="bi bi-map-fill"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Traffic Map</h5>
+                                    <span class="badge bg-success-subtle text-success smaller">Interactive GIS</span>
+                                </div>
+                                <p class="launchpad-card-desc">Visual vector corridors with glowing congestion flows, radar location beacons, and heatmap overlays.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Interactive Map</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 8. Congestion Alerts -->
+                            <div class="launchpad-card" onclick="navigateToPage('alerts')">
+                                <div class="launchpad-card-icon bg-danger-subtle text-danger">
+                                    <i class="bi bi-exclamation-triangle-fill"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Congestion Alerts</h5>
+                                    <span class="badge bg-danger text-white smaller">Active Incidents</span>
+                                </div>
+                                <p class="launchpad-card-desc">Real-time incident updates, severity indicators, bottleneck warnings, and live alert generation.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Congestion Alerts</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 9. Route Recommendation -->
+                            <div class="launchpad-card" onclick="navigateToPage('routes')">
+                                <div class="launchpad-card-icon bg-emerald-light text-success">
+                                    <i class="bi bi-signpost-split-fill"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Route Recommendation</h5>
+                                    <span class="badge bg-success text-white smaller">Time Saver</span>
+                                </div>
+                                <p class="launchpad-card-desc">AI route comparison, congestion bypass evaluation, and multi-path ranking with travel time savings.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Route Engine</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 10. Historical Data -->
+                            <div class="launchpad-card" onclick="navigateToPage('historical')">
+                                <div class="launchpad-card-icon bg-secondary-subtle text-secondary">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Historical Data</h5>
+                                    <span class="badge bg-secondary-subtle text-secondary smaller">CSV Export</span>
+                                </div>
+                                <p class="launchpad-card-desc">Search, filter, inspect, and export multi-sensor historical traffic records with column sorting.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open Historical Data</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <!-- 11. System Settings -->
+                            <div class="launchpad-card" onclick="navigateToPage('settings')">
+                                <div class="launchpad-card-icon bg-dark-subtle text-dark">
+                                    <i class="bi bi-gear-fill"></i>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="launchpad-card-title">Settings & Config</h5>
+                                    <span class="badge bg-dark-subtle text-dark smaller">Platform Config</span>
+                                </div>
+                                <p class="launchpad-card-desc">Manage machine learning models, telemetry polling frequency, chime alerts, and demo state.</p>
+                                <div class="launchpad-card-footer">
+                                    <span>Open System Settings</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
+                <!-- /FEATURE PAGE 1: DASHBOARD -->
 
-                <!-- SUMMARY METRICS CARDS (4 Cards) -->
-                <section class="summary-cards-section mb-4">
-                    <div class="row g-3 g-xl-4">
-                        
-                        <!-- Card 1: Current Traffic -->
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card stat-card-blue h-100">
-                                <div class="stat-card-inner">
-                                    <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <div>
-                                            <span class="stat-title text-muted">Current Traffic</span>
-                                            <h3 class="stat-value mt-1 mb-0" id="statCurrentTraffic">1,248 <span class="stat-unit">vehicles/hr</span></h3>
-                                        </div>
-                                        <div class="stat-icon-wrapper bg-blue-light text-blue">
-                                            <i class="bi bi-car-front-fill"></i>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between stat-footer">
-                                        <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold px-2 py-1 rounded-pill" id="statTrafficStatus">
-                                            <i class="bi bi-circle-fill smaller me-1"></i>Moderate
-                                        </span>
-                                        <span class="stat-trend text-muted small"><i class="bi bi-arrow-up-right text-warning me-1"></i>Live Sensor</span>
-                                    </div>
-                                </div>
+                <!-- FEATURE PAGE 2: AI TRAFFIC PREDICTION -->
+                <div class="feature-page" id="page-prediction">
+                    
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>AI Traffic Prediction</span>
                             </div>
+                            <h3 class="page-title">AI Traffic Prediction</h3>
+                            <p class="page-subtitle">Simulate parameters to predict traffic volume, congestion level, and expected average speed.</p>
                         </div>
-
-                        <!-- Card 2: Average Speed -->
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card stat-card-indigo h-100">
-                                <div class="stat-card-inner">
-                                    <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <div>
-                                            <span class="stat-title text-muted">Average Speed</span>
-                                            <h3 class="stat-value mt-1 mb-0" id="statAvgSpeed">34 <span class="stat-unit">km/h</span></h3>
-                                        </div>
-                                        <div class="stat-icon-wrapper bg-indigo-light text-indigo">
-                                            <i class="bi bi-speedometer2"></i>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between stat-footer">
-                                        <span class="badge bg-danger-subtle text-danger fw-semibold px-2 py-1 rounded-pill" id="statSpeedStatus">
-                                            <i class="bi bi-arrow-down me-1"></i>↓ 8% from normal
-                                        </span>
-                                        <span class="stat-trend text-muted small">Avg flow</span>
-                                    </div>
-                                </div>
-                            </div>
+                        <div>
+                            <span class="badge theme-badge-subtle px-3 py-2 rounded-pill">
+                                <i class="bi bi-stars text-primary me-1"></i>AI Inference Engine v2.4
+                            </span>
                         </div>
-
-                        <!-- Card 3: Congestion Level -->
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card stat-card-red h-100">
-                                <div class="stat-card-inner">
-                                    <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <div>
-                                            <span class="stat-title text-muted">Congestion Level</span>
-                                            <h3 class="stat-value text-danger mt-1 mb-0" id="statCongestionLevel">HIGH</h3>
-                                        </div>
-                                        <div class="stat-icon-wrapper bg-red-light text-danger">
-                                            <i class="bi bi-cone-striped"></i>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between stat-footer">
-                                        <span class="badge bg-danger text-white fw-bold px-2 py-1 rounded-pill" id="statPeakBadge">
-                                            <i class="bi bi-clock-fill me-1"></i>Peak hour detected
-                                        </span>
-                                        <span class="stat-trend text-danger fw-semibold small">Alert High</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 4: Prediction Accuracy -->
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card stat-card-emerald h-100">
-                                <div class="stat-card-inner">
-                                    <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <div>
-                                            <span class="stat-title text-muted">Prediction Accuracy</span>
-                                            <h3 class="stat-value text-success mt-1 mb-0" id="statAccuracy">94.6%</h3>
-                                        </div>
-                                        <div class="stat-icon-wrapper bg-emerald-light text-success">
-                                            <i class="bi bi-cpu"></i>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between stat-footer">
-                                        <span class="badge bg-success-subtle text-success fw-semibold px-2 py-1 rounded-pill">
-                                            <i class="bi bi-check-circle-fill me-1"></i>AI Model Accuracy
-                                        </span>
-                                        <span class="stat-trend text-muted small">Validated</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
-                </section>
 
-                <!-- ROW: AI PREDICTION FORM & PREDICTION RESULT -->
-                <section class="prediction-section mb-4" id="prediction-section">
+                    <!-- ROW: AI PREDICTION FORM & PREDICTION RESULT -->
+                    <section class="prediction-section mb-4" id="prediction-section">
                     <div class="card main-card shadow-sm border-0">
                         <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -628,11 +855,32 @@
                         </div>
                     </div>
                 </section>
+                </div>
+                <!-- /FEATURE PAGE 2: AI TRAFFIC PREDICTION -->
 
-                <!-- ==================================================================== -->
-                <!-- FEATURE 2: TRAFFIC LEVEL CLASSIFICATION SECTION -->
-                <!-- ==================================================================== -->
-                <section class="classification-section mb-4" id="classification-section">
+                <!-- FEATURE PAGE 3: TRAFFIC LEVEL CLASSIFICATION -->
+                <div class="feature-page" id="page-classification">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Traffic Classification</span>
+                            </div>
+                            <h3 class="page-title">Traffic Level Classification</h3>
+                            <p class="page-subtitle">Multi-parameter ML classification of road congestion with distribution charts and scenario evaluator.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
+                                <i class="bi bi-tags-fill me-1"></i>Random Forest &bull; 91.2% Acc
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- ==================================================================== -->
+                    <!-- FEATURE 2: TRAFFIC LEVEL CLASSIFICATION SECTION -->
+                    <!-- ==================================================================== -->
+                    <section class="classification-section mb-4" id="classification-section">
                     <!-- Header Banner -->
                     <div class="tc-header-banner">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -990,132 +1238,101 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- ROW: TRAFFIC VOLUME FORECAST CHART & ROUTE RECOMMENDATION -->
-                <div class="row g-4 mb-4">
-                    
-                    <!-- Traffic Forecast Chart -->
-                    <div class="col-12 col-xl-8" id="analytics-section">
-                        <div class="card main-card shadow-sm border-0 h-100">
-                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
-                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                    <div>
-                                        <div class="d-flex align-items-center gap-2 mb-1">
-                                            <div class="section-icon-badge bg-primary-subtle text-primary">
-                                                <i class="bi bi-graph-up-arrow"></i>
-                                            </div>
-                                            <h4 class="card-title fw-bold mb-0">Traffic Volume Forecast</h4>
-                                        </div>
-                                        <p class="text-muted small mb-0">Realistic hourly volume curve from 6 AM to 10 PM distinguishing historical and predicted portions.</p>
-                                    </div>
-                                    <div class="chart-legend-pills d-flex align-items-center gap-2">
-                                        <span class="badge bg-primary text-white px-2 py-1 smaller">
-                                            <i class="bi bi-circle-fill me-1"></i>Historical Traffic (6 AM - 2 PM)
-                                        </span>
-                                        <span class="badge bg-warning text-dark px-2 py-1 smaller">
-                                            <i class="bi bi-dash-lg me-1"></i>Predicted Traffic (2 PM - 10 PM)
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-body p-4">
-                                <div class="chart-container position-relative" style="min-height: 320px; height: 350px;">
-                                    <canvas id="trafficForecastChart"></canvas>
-                                </div>
-                                <div class="row text-center mt-3 pt-3 border-top g-2">
-                                    <div class="col-4">
-                                        <span class="text-muted smaller d-block">Morning Peak (9 AM)</span>
-                                        <strong class="text-primary-theme small">1,580 veh/hr</strong>
-                                    </div>
-                                    <div class="col-4">
-                                        <span class="text-muted smaller d-block">Mid-day Off-Peak (1 PM)</span>
-                                        <strong class="text-success small">720 veh/hr</strong>
-                                    </div>
-                                    <div class="col-4">
-                                        <span class="text-muted smaller d-block">Evening Peak Forecast (6 PM)</span>
-                                        <strong class="text-danger small">1,720 veh/hr</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Smart Route Recommendation -->
-                    <div class="col-12 col-xl-4" id="routes-section">
-                        <div class="card main-card shadow-sm border-0 h-100">
-                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
-                                <div class="d-flex align-items-center gap-2 mb-1">
-                                    <div class="section-icon-badge bg-success-subtle text-success">
-                                        <i class="bi bi-signpost-split-fill"></i>
-                                    </div>
-                                    <h4 class="card-title fw-bold mb-0">Smart Route Recommendation</h4>
-                                </div>
-                                <p class="text-muted small mb-0">AI-driven navigation comparison & time savings.</p>
-                            </div>
-                            <div class="card-body p-4 d-flex flex-column justify-content-between">
-                                
-                                <div class="route-comparison-wrapper">
-                                    <!-- Current Route -->
-                                    <div class="route-card congested-route p-3 rounded-3 mb-3 border">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <span class="badge bg-danger-subtle text-danger fw-bold px-2 py-1 rounded-pill smaller">
-                                                Current Route
-                                            </span>
-                                            <span class="badge bg-danger text-white rounded-pill smaller">HIGH</span>
-                                        </div>
-                                        <div class="route-path-title fw-bold text-primary-theme mb-1">
-                                            <i class="bi bi-geo-alt-fill text-danger me-1"></i>Anna Salai &rarr; Guindy
-                                        </div>
-                                        <div class="d-flex justify-content-between text-muted smaller mt-2">
-                                            <span><i class="bi bi-clock me-1"></i>Time: <strong>42 mins</strong></span>
-                                            <span><i class="bi bi-speedometer me-1"></i>Avg Speed: <strong>18 km/h</strong></span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Recommended Route -->
-                                    <div class="route-card recommended-route p-3 rounded-3 mb-3 border">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <span class="badge bg-success text-white fw-bold px-2 py-1 rounded-pill smaller">
-                                                <i class="bi bi-stars me-1"></i>Recommended Route
-                                            </span>
-                                            <span class="badge bg-success-subtle text-success fw-bold rounded-pill smaller">MODERATE</span>
-                                        </div>
-                                        <div class="route-path-title fw-bold text-primary-theme mb-1">
-                                            <i class="bi bi-sign-turn-slight-right-fill text-success me-1"></i>OMR &rarr; Velachery
-                                        </div>
-                                        <div class="d-flex justify-content-between text-muted smaller mt-2">
-                                            <span><i class="bi bi-clock me-1"></i>Time: <strong>24 mins</strong></span>
-                                            <span><i class="bi bi-speedometer me-1"></i>Avg Speed: <strong>36 km/h</strong></span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Estimated Time Saved Pill -->
-                                    <div class="time-savings-pill p-3 rounded-3 text-center mb-3">
-                                        <div class="d-flex align-items-center justify-content-center gap-2">
-                                            <i class="bi bi-stopwatch-fill fs-3 text-success"></i>
-                                            <div class="text-start">
-                                                <span class="text-muted smaller d-block fw-semibold">Estimated Time Saved</span>
-                                                <h4 class="fw-extrabold text-success mb-0">18 minutes</h4>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Button Trigger Modal -->
-                                <button class="btn btn-primary w-100 py-2 fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#alternativeRoutesModal">
-                                    <i class="bi bi-map me-2"></i>View Alternative Routes
-                                </button>
-
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
+                <!-- /FEATURE PAGE 3: TRAFFIC LEVEL CLASSIFICATION -->
 
-                <!-- ==================================================================== -->
-                <!-- FEATURE 1: ROUTE JUNCTION ANALYSIS SECTION -->
-                <!-- ==================================================================== -->
-                <section class="junction-analysis-section mb-4" id="junction-analysis-section">
+                <!-- FEATURE PAGE 4: TRAFFIC ANALYTICS -->
+                <div class="feature-page" id="page-analytics">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Traffic Analytics</span>
+                            </div>
+                            <h3 class="page-title">Traffic Volume Forecast & Hourly Analytics</h3>
+                            <p class="page-subtitle">Realistic hourly volume curve from 6 AM to 10 PM distinguishing historical and predicted portions.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
+                                <i class="bi bi-graph-up-arrow me-1"></i>Predictive Horizon (6 AM - 10 PM)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <!-- Traffic Forecast Chart -->
+                        <div class="col-12" id="analytics-section">
+                            <div class="card main-card shadow-sm border-0 h-100">
+                                <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                        <div>
+                                            <div class="d-flex align-items-center gap-2 mb-1">
+                                                <div class="section-icon-badge bg-primary-subtle text-primary">
+                                                    <i class="bi bi-graph-up-arrow"></i>
+                                                </div>
+                                                <h4 class="card-title fw-bold mb-0">Traffic Volume Forecast</h4>
+                                            </div>
+                                            <p class="text-muted small mb-0">Realistic hourly volume curve from 6 AM to 10 PM distinguishing historical and predicted portions.</p>
+                                        </div>
+                                        <div class="chart-legend-pills d-flex align-items-center gap-2">
+                                            <span class="badge bg-primary text-white px-2 py-1 smaller">
+                                                <i class="bi bi-circle-fill me-1"></i>Historical Traffic (6 AM - 2 PM)
+                                            </span>
+                                            <span class="badge bg-warning text-dark px-2 py-1 smaller">
+                                                <i class="bi bi-dash-lg me-1"></i>Predicted Traffic (2 PM - 10 PM)
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="chart-container position-relative" style="min-height: 340px; height: 380px;">
+                                        <canvas id="trafficForecastChart"></canvas>
+                                    </div>
+                                    <div class="row text-center mt-3 pt-3 border-top g-2">
+                                        <div class="col-4">
+                                            <span class="text-muted smaller d-block">Morning Peak (9 AM)</span>
+                                            <strong class="text-primary-theme small" id="chartMorningPeak">1,580 veh/hr</strong>
+                                        </div>
+                                        <div class="col-4">
+                                            <span class="text-muted smaller d-block">Mid-day Off-Peak (1 PM)</span>
+                                            <strong class="text-success small" id="chartMiddayPeak">720 veh/hr</strong>
+                                        </div>
+                                        <div class="col-4">
+                                            <span class="text-muted smaller d-block">Evening Peak Forecast (6 PM)</span>
+                                            <strong class="text-danger small" id="chartEveningPeak">1,720 veh/hr</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /FEATURE PAGE 4: TRAFFIC ANALYTICS -->
+
+                <!-- FEATURE PAGE 5: JUNCTION ANALYSIS -->
+                <div class="feature-page" id="page-junction-analysis">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Junction Analysis</span>
+                            </div>
+                            <h3 class="page-title">Route Junction Analysis</h3>
+                            <p class="page-subtitle">Compare traffic volume, vehicle speed, congestion density, and road approach telemetry across urban junctions.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
+                                <i class="bi bi-diagram-3-fill me-1"></i>Telemetry & Hotspots
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- ==================================================================== -->
+                    <!-- FEATURE 1: ROUTE JUNCTION ANALYSIS SECTION -->
+                    <!-- ==================================================================== -->
+                    <section class="junction-analysis-section mb-4" id="junction-analysis-section">
                     <!-- Header Banner -->
                     <div class="ja-header-banner">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -1427,11 +1644,32 @@
                         </div>
                     </div>
                 </section>
+                </div>
+                <!-- /FEATURE PAGE 5: JUNCTION ANALYSIS -->
 
-                <!-- ==================================================================== -->
-                <!-- FEATURE 3: VEHICLE TYPE BREAKDOWN SECTION -->
-                <!-- ==================================================================== -->
-                <section class="vehicle-breakdown-section mb-4" id="vehicle-breakdown-section">
+                <!-- FEATURE PAGE 6: VEHICLE BREAKDOWN -->
+                <div class="feature-page" id="page-vehicle-breakdown">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Vehicle Breakdown</span>
+                            </div>
+                            <h3 class="page-title">Vehicle Type Breakdown</h3>
+                            <p class="page-subtitle">Real-time fleet composition analysis across two-wheelers, cars, buses, and heavy trucks.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-purple-subtle text-purple px-3 py-2 rounded-pill" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6;">
+                                <i class="bi bi-truck-front-fill me-1"></i>Multi-Class Fleet Census
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- ==================================================================== -->
+                    <!-- FEATURE 3: VEHICLE TYPE BREAKDOWN SECTION -->
+                    <!-- ==================================================================== -->
+                    <section class="vehicle-breakdown-section mb-4" id="vehicle-breakdown-section">
                     <!-- Header Banner -->
                     <div class="vb-header-banner">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -1690,9 +1928,30 @@
                         </div>
                     </div>
                 </section>
+                </div>
+                <!-- /FEATURE PAGE 6: VEHICLE BREAKDOWN -->
 
-                <!-- ROW: LIVE TRAFFIC OVERVIEW (ROAD CARDS) -->
-                <section class="live-overview-section mb-4" id="live-overview-section">
+                <!-- FEATURE PAGE 7: LIVE ROAD STATUS -->
+                <div class="feature-page" id="page-overview">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Live Road Status</span>
+                            </div>
+                            <h3 class="page-title">Live Road Status Overview</h3>
+                            <p class="page-subtitle">Real-time road corridor status, vehicle speeds, and edge sensor telemetry across urban sectors.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-info-subtle text-info px-3 py-2 rounded-pill">
+                                <i class="bi bi-broadcast-pin me-1"></i>Live Edge Telemetry
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- ROW: LIVE TRAFFIC OVERVIEW (ROAD CARDS) -->
+                    <section class="live-overview-section mb-4" id="live-overview-section">
                     <div class="card main-card shadow-sm border-0">
                         <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -1821,12 +2080,31 @@
                         </div>
                     </div>
                 </section>
+                </div>
+                <!-- /FEATURE PAGE 7: LIVE ROAD STATUS -->
 
-                <!-- ROW: INTERACTIVE TRAFFIC MAP PLACEHOLDER & CONGESTION ALERTS -->
-                <div class="row g-4 mb-4">
-                    
-                    <!-- Traffic Map Placeholder -->
-                    <div class="col-12 col-xl-8" id="map-section">
+                <!-- FEATURE PAGE 8: TRAFFIC MAP -->
+                <div class="feature-page" id="page-map">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Traffic Map</span>
+                            </div>
+                            <h3 class="page-title">Interactive Traffic Map</h3>
+                            <p class="page-subtitle">Interactive visual traffic corridor representation with live vector glow paths and radar pins.</p>
+                        </div>
+                        <div class="map-badges d-flex gap-2">
+                            <span class="badge bg-success-subtle text-success border border-success-subtle smaller">● Green: Low</span>
+                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle smaller">● Yellow: Moderate</span>
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle smaller">● Red: High</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <!-- Traffic Map Placeholder -->
+                        <div class="col-12" id="map-section">
                         <div class="card main-card shadow-sm border-0 h-100">
                             <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
                                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -1891,56 +2169,56 @@
                                         <path d="M 620 20 L 590 430" stroke="#1f3148" stroke-width="3" fill="none" />
 
                                         <!-- Corridors with Traffic State Colors -->
-                                        <!-- Anna Salai Corridor (High - Red Glowing) -->
-                                        <path d="M 120 80 Q 300 220 480 250 T 700 290" stroke="#ef4444" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#redGlow)" class="traffic-corridor-flow-red" />
-
-                                        <!-- OMR IT Corridor (Moderate - Yellow Glowing) -->
-                                        <path d="M 480 250 Q 520 340 580 430" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#yellowGlow)" class="traffic-corridor-flow-yellow" />
-
-                                        <!-- ECR Highway (Low - Green Glowing) -->
-                                        <path d="M 700 290 Q 740 360 760 440" stroke="#10b981" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#greenGlow)" class="traffic-corridor-flow-green" />
-
-                                        <!-- Mount Road Radial (High - Red Glowing) -->
-                                        <path d="M 120 80 L 150 400" stroke="#ef4444" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#redGlow)" />
-
-                                        <!-- Inner Ring Connector (Low - Green) -->
-                                        <path d="M 300 165 Q 400 80 580 90" stroke="#10b981" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#greenGlow)" />
+                                        <g id="mapDynamicCorridors">
+                                            <!-- Anna Salai Corridor (High - Red Glowing) -->
+                                            <path d="M 120 80 Q 300 220 480 250 T 700 290" stroke="#ef4444" stroke-width="8" stroke-linecap="round" fill="none" filter="url(#redGlow)" class="traffic-corridor-flow-red" />
+                                            <!-- OMR IT Corridor (Moderate - Yellow Glowing) -->
+                                            <path d="M 480 250 Q 520 340 580 430" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#yellowGlow)" class="traffic-corridor-flow-yellow" />
+                                            <!-- ECR Highway (Low - Green Glowing) -->
+                                            <path d="M 700 290 Q 740 360 760 440" stroke="#10b981" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#greenGlow)" class="traffic-corridor-flow-green" />
+                                            <!-- Mount Road Radial (High - Red Glowing) -->
+                                            <path d="M 120 80 L 150 400" stroke="#ef4444" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#redGlow)" />
+                                            <!-- Inner Ring Connector (Low - Green) -->
+                                            <path d="M 300 165 Q 400 80 580 90" stroke="#10b981" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#greenGlow)" />
+                                        </g>
                                     </svg>
 
                                     <!-- Interactive Location Markers Overlay -->
-                                    <!-- Marker 1: Anna Salai -->
-                                    <div class="map-marker-pin pin-red" style="top: 24%; left: 24%;" data-bs-toggle="tooltip" title="Anna Salai: HIGH Congestion (18 km/h)">
-                                        <div class="pin-radar"></div>
-                                        <div class="pin-dot"></div>
-                                        <div class="pin-label">Anna Salai (18 km/h)</div>
-                                    </div>
+                                    <div id="mapMarkersContainer">
+                                        <!-- Marker 1: Anna Salai -->
+                                        <div class="map-marker-pin pin-red" style="top: 24%; left: 24%;" data-bs-toggle="tooltip" title="Anna Salai: HIGH Congestion (18 km/h)">
+                                            <div class="pin-radar"></div>
+                                            <div class="pin-dot"></div>
+                                            <div class="pin-label">Anna Salai (18 km/h)</div>
+                                        </div>
 
-                                    <!-- Marker 2: OMR Tech Park -->
-                                    <div class="map-marker-pin pin-yellow" style="top: 68%; left: 66%;" data-bs-toggle="tooltip" title="OMR Corridor: MODERATE (31 km/h)">
-                                        <div class="pin-radar"></div>
-                                        <div class="pin-dot"></div>
-                                        <div class="pin-label">OMR Expressway</div>
-                                    </div>
+                                        <!-- Marker 2: OMR Tech Park -->
+                                        <div class="map-marker-pin pin-yellow" style="top: 68%; left: 66%;" data-bs-toggle="tooltip" title="OMR Corridor: MODERATE (31 km/h)">
+                                            <div class="pin-radar"></div>
+                                            <div class="pin-dot"></div>
+                                            <div class="pin-label">OMR Expressway</div>
+                                        </div>
 
-                                    <!-- Marker 3: ECR Coastal -->
-                                    <div class="map-marker-pin pin-green" style="top: 75%; left: 88%;" data-bs-toggle="tooltip" title="ECR: LOW (48 km/h)">
-                                        <div class="pin-radar"></div>
-                                        <div class="pin-dot"></div>
-                                        <div class="pin-label">ECR Coastal</div>
-                                    </div>
+                                        <!-- Marker 3: ECR Coastal -->
+                                        <div class="map-marker-pin pin-green" style="top: 75%; left: 88%;" data-bs-toggle="tooltip" title="ECR: LOW (48 km/h)">
+                                            <div class="pin-radar"></div>
+                                            <div class="pin-dot"></div>
+                                            <div class="pin-label">ECR Coastal</div>
+                                        </div>
 
-                                    <!-- Marker 4: Guindy Central Hub -->
-                                    <div class="map-marker-pin pin-red" style="top: 52%; left: 56%;" data-bs-toggle="tooltip" title="Mount Road / Guindy Junction">
-                                        <div class="pin-radar"></div>
-                                        <div class="pin-dot"></div>
-                                        <div class="pin-label">Mount Road Junction</div>
+                                        <!-- Marker 4: Guindy Central Hub -->
+                                        <div class="map-marker-pin pin-red" style="top: 52%; left: 56%;" data-bs-toggle="tooltip" title="Mount Road / Guindy Junction">
+                                            <div class="pin-radar"></div>
+                                            <div class="pin-dot"></div>
+                                            <div class="pin-label">Mount Road Junction</div>
+                                        </div>
                                     </div>
 
                                     <!-- Floating Overlay Banner -->
                                     <div class="map-floating-overlay d-flex align-items-center justify-content-between px-3 py-2 rounded-3">
                                         <div class="d-flex align-items-center gap-2">
                                             <i class="bi bi-info-circle-fill text-info"></i>
-                                            <span class="smaller fw-medium text-light"><strong>Interactive Traffic Map</strong> &bull; Map integration will be added in the next phase.</span>
+                                            <span class="smaller fw-medium text-light" id="mapOverlayTitle"><strong>Interactive Traffic Map</strong> &bull; Live telemetry stream active.</span>
                                         </div>
                                         <div class="d-flex gap-1">
                                             <button class="btn btn-xs btn-dark-glass" onclick="simulateMapZoom('in')" title="Zoom In"><i class="bi bi-plus-lg"></i></button>
@@ -1954,22 +2232,42 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                </div>
+                <!-- /FEATURE PAGE 8: TRAFFIC MAP -->
 
-                    <!-- Congestion Alerts Section -->
-                    <div class="col-12 col-xl-4" id="alerts-section">
-                        <div class="card main-card shadow-sm border-0 h-100">
-                            <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="d-flex align-items-center gap-2 mb-1">
-                                        <div class="section-icon-badge bg-danger-subtle text-danger">
-                                            <i class="bi bi-exclamation-triangle-fill"></i>
-                                        </div>
-                                        <h4 class="card-title fw-bold mb-0">Recent Congestion Alerts</h4>
-                                    </div>
-                                    <span class="badge bg-danger-subtle text-danger rounded-pill" id="activeAlertBadge">3 Active</span>
-                                </div>
-                                <p class="text-muted small mb-0">Real-time incident & slowdown updates.</p>
+                <!-- FEATURE PAGE 9: CONGESTION ALERTS -->
+                <div class="feature-page" id="page-alerts">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Congestion Alerts</span>
                             </div>
+                            <h3 class="page-title">Recent Congestion Alerts</h3>
+                            <p class="page-subtitle">Real-time incident & slowdown updates across monitored arterial corridors.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-danger text-white rounded-pill px-3 py-2" id="activeAlertBadge">3 Active</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <!-- Congestion Alerts Section -->
+                        <div class="col-12 col-xl-8 mx-auto" id="alerts-section">
+                            <div class="card main-card shadow-sm border-0 h-100">
+                                <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <div class="section-icon-badge bg-danger-subtle text-danger">
+                                                <i class="bi bi-exclamation-triangle-fill"></i>
+                                            </div>
+                                            <h4 class="card-title fw-bold mb-0">Recent Congestion Alerts</h4>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted small mb-0">Real-time incident & slowdown updates.</p>
+                                </div>
                             <div class="card-body p-4">
                                 
                                 <div class="alerts-feed-list" id="alertsContainer">
@@ -2036,11 +2334,124 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
+                </div>
+                <!-- /FEATURE PAGE 9: CONGESTION ALERTS -->
 
-                <!-- SECTION: HISTORICAL TRAFFIC DATA TABLE -->
-                <section class="historical-section mb-4" id="historical-section">
+                <!-- FEATURE PAGE 10: SMART ROUTE RECOMMENDATION -->
+                <div class="feature-page" id="page-routes">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Route Recommendation</span>
+                            </div>
+                            <h3 class="page-title">Smart Route Recommendation</h3>
+                            <p class="page-subtitle">AI-driven navigation comparison, alternative paths evaluation, and travel time savings.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill">
+                                <i class="bi bi-signpost-split-fill me-1"></i>Dynamic Detour Engine
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <!-- Smart Route Recommendation -->
+                        <div class="col-12 col-xl-8 mx-auto" id="routes-section">
+                            <div class="card main-card shadow-sm border-0 h-100">
+                                <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="section-icon-badge bg-success-subtle text-success">
+                                            <i class="bi bi-signpost-split-fill"></i>
+                                        </div>
+                                        <h4 class="card-title fw-bold mb-0">Smart Route Recommendation</h4>
+                                    </div>
+                                    <p class="text-muted small mb-0">AI-driven navigation comparison & time savings.</p>
+                                </div>
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    
+                                    <div class="route-comparison-wrapper">
+                                        <!-- Current Route -->
+                                        <div class="route-card congested-route p-3 rounded-3 mb-3 border">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="badge bg-danger-subtle text-danger fw-bold px-2 py-1 rounded-pill smaller">
+                                                    Current Route
+                                                </span>
+                                                <span class="badge bg-danger text-white rounded-pill smaller" id="smartRouteCurrentStatus">HIGH</span>
+                                            </div>
+                                            <div class="route-path-title fw-bold text-primary-theme mb-1" id="smartRouteCurrentTitle">
+                                                <i class="bi bi-geo-alt-fill text-danger me-1"></i>Anna Salai &rarr; Guindy
+                                            </div>
+                                            <div class="d-flex justify-content-between text-muted smaller mt-2">
+                                                <span><i class="bi bi-clock me-1"></i>Time: <strong id="smartRouteCurrentTime">42 mins</strong></span>
+                                                <span><i class="bi bi-speedometer me-1"></i>Avg Speed: <strong id="smartRouteCurrentSpeed">18 km/h</strong></span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Recommended Route -->
+                                        <div class="route-card recommended-route p-3 rounded-3 mb-3 border">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="badge bg-success text-white fw-bold px-2 py-1 rounded-pill smaller">
+                                                    <i class="bi bi-stars me-1"></i>Recommended Route
+                                                </span>
+                                                <span class="badge bg-success-subtle text-success fw-bold rounded-pill smaller" id="smartRouteRecStatus">MODERATE</span>
+                                            </div>
+                                            <div class="route-path-title fw-bold text-primary-theme mb-1" id="smartRouteRecTitle">
+                                                <i class="bi bi-sign-turn-slight-right-fill text-success me-1"></i>OMR &rarr; Velachery
+                                            </div>
+                                            <div class="d-flex justify-content-between text-muted smaller mt-2">
+                                                <span><i class="bi bi-clock me-1"></i>Time: <strong id="smartRouteRecTime">24 mins</strong></span>
+                                                <span><i class="bi bi-speedometer me-1"></i>Avg Speed: <strong id="smartRouteRecSpeed">36 km/h</strong></span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Estimated Time Saved Pill -->
+                                        <div class="time-savings-pill p-3 rounded-3 text-center mb-3">
+                                            <div class="d-flex align-items-center justify-content-center gap-2">
+                                                <i class="bi bi-stopwatch-fill fs-3 text-success"></i>
+                                                <div class="text-start">
+                                                    <span class="text-muted smaller d-block fw-semibold">Estimated Time Saved</span>
+                                                    <h4 class="fw-extrabold text-success mb-0" id="smartRouteSavedTime">18 minutes</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Button Trigger Modal -->
+                                    <button class="btn btn-primary w-100 py-2 fw-semibold shadow-sm" data-bs-toggle="modal" data-bs-target="#alternativeRoutesModal">
+                                        <i class="bi bi-map me-2"></i>View Alternative Routes
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /FEATURE PAGE 10: SMART ROUTE RECOMMENDATION -->
+
+                <!-- FEATURE PAGE 11: HISTORICAL DATA -->
+                <div class="feature-page" id="page-historical">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Historical Data</span>
+                            </div>
+                            <h3 class="page-title">Historical Traffic Data</h3>
+                            <p class="page-subtitle">Search, filter, and review historical multi-sensor traffic logs.</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
+                                <i class="bi bi-clock-history me-1"></i>Telemetry Records Archive
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- SECTION: HISTORICAL TRAFFIC DATA TABLE -->
+                    <section class="historical-section mb-4" id="historical-section">
                     <div class="card main-card shadow-sm border-0">
                         <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -2132,6 +2543,133 @@
                         </div>
                     </div>
                 </section>
+                </div>
+                <!-- /FEATURE PAGE 11: HISTORICAL DATA -->
+
+                <!-- FEATURE PAGE 12: SETTINGS -->
+                <div class="feature-page" id="page-settings">
+                    <div class="page-header-banner">
+                        <div>
+                            <div class="page-breadcrumb">
+                                <a href="#/dashboard" onclick="navigateToPage('dashboard'); return false;"><i class="bi bi-grid-1x2-fill me-1"></i>Dashboard</a>
+                                <span>/</span>
+                                <span>Settings</span>
+                            </div>
+                            <h3 class="page-title">System & AI Configuration</h3>
+                            <p class="page-subtitle">Configure AI model engine, live sensor simulation frequency, and telemetry alert thresholds.</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-danger" onclick="resetDashboardDemo()">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo State
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-12 col-xl-8">
+                            <div class="card main-card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <div class="section-icon-badge bg-primary-subtle text-primary">
+                                            <i class="bi bi-sliders"></i>
+                                        </div>
+                                        <h4 class="card-title fw-bold mb-0">AI Engine Parameters</h4>
+                                    </div>
+                                    <p class="text-muted small mb-0">Fine-tune machine learning models and inference thresholds.</p>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">Prediction Algorithm Core</label>
+                                            <select class="form-select" id="settingsModelSelect">
+                                                <option selected>LSTM-CNN Hybrid Model (Default, 94.6% Acc)</option>
+                                                <option>Spatial Graph Neural Network (GNN)</option>
+                                                <option>Random Forest Ensemble (91.2% Acc)</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label small fw-semibold">Sensor Telemetry Polling Rate</label>
+                                            <select class="form-select" id="settingsPollingSelect">
+                                                <option selected>Real-Time (5 seconds mock)</option>
+                                                <option>15 seconds</option>
+                                                <option>30 seconds</option>
+                                                <option>1 minute</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <hr class="my-2">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="settingsWeatherAlerts" checked>
+                                                <label class="form-check-label small fw-semibold" for="settingsWeatherAlerts">Automated Weather-Correlated Alerts</label>
+                                                <div class="text-muted smaller">Trigger alerts when rain/fog lowers arterial road capacity.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="settingsSoundAlerts">
+                                                <label class="form-check-label small fw-semibold" for="settingsSoundAlerts">Audio Chime on Critical Congestion</label>
+                                                <div class="text-muted smaller">Play sound notification when congestion level reaches HIGH.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="settingsEdgeSensors" checked>
+                                                <label class="form-check-label small fw-semibold" for="settingsEdgeSensors">Live Edge Sensor Telemetry</label>
+                                                <div class="text-muted smaller">Stream simulated IoT sensor telemetry across urban roads.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="settingsAutoReroute" checked>
+                                                <label class="form-check-label small fw-semibold" for="settingsAutoReroute">Dynamic Alternative Route Suggestion</label>
+                                                <div class="text-muted smaller">Compute fastest detour paths automatically when bottlenecks occur.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 mt-4">
+                                            <button class="btn btn-primary px-4 rounded-pill" onclick="showGenericToast('Settings and preferences saved successfully!')">
+                                                <i class="bi bi-check2-circle me-1"></i>Save Preferences
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-xl-4">
+                            <div class="card main-card shadow-sm border-0 mb-4">
+                                <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
+                                    <h5 class="card-title fw-bold mb-0">System Status</h5>
+                                </div>
+                                <div class="card-body p-4">
+                                    <div class="p-3 rounded-3 bg-light border mb-3">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="small text-muted">Backend Service</span>
+                                            <span class="badge bg-success-subtle text-success">Online (Port 8000)</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="small text-muted">WebSocket Live Stream</span>
+                                            <span class="badge bg-success-subtle text-success">Connected</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="small text-muted">ML Model Inference</span>
+                                            <span class="badge bg-primary-subtle text-primary">Active</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="small text-muted">Platform Build</span>
+                                            <span class="small fw-semibold">v2.4 Production</span>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-outline-secondary w-100 rounded-pill btn-sm" data-bs-toggle="modal" data-bs-target="#profileModal">
+                                        <i class="bi bi-person-badge me-1"></i>View Operator Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /FEATURE PAGE 12: SETTINGS -->
 
             </div>
 
@@ -2176,7 +2714,7 @@
                 <div class="modal-body p-4">
                     <p class="text-muted small mb-3">AI evaluates real-time congestion weights, traffic light cycles, and road capacities to rank optimal paths.</p>
 
-                    <div class="row g-3">
+                    <div class="row g-3" id="alternativeRoutesList">
                         <!-- Option 1: AI Best -->
                         <div class="col-12">
                             <div class="p-3 rounded-3 border border-success bg-success-subtle bg-opacity-25 route-modal-item">

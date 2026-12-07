@@ -69,7 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initHistoricalTable();
     initMobileSidebar();
     initCitySelector();
-    initNavigationHighlighting();
+    initPageRouter();
+    // 2. Initialize active city telemetry across all features
+    updateCityTelemetry('Chennai');
 });
 
 /* ==========================================================================
@@ -84,13 +86,98 @@ const CITY_PROFILES = {
         speedDiff: '↓ 8% from normal',
         congestion: 'HIGH',
         accuracy: '94.6%',
+        locations: [
+            'Anna Salai',
+            'OMR (IT Corridor)',
+            'ECR (Coastal Road)',
+            'Mount Road',
+            'Guindy Junction',
+            'GST Road',
+            'Velachery Main Road',
+            'Outer Ring Road'
+        ],
         roads: [
-            { name: 'Anna Salai', type: 'Central Corridor', status: 'HIGH', speed: 18, veh: 1520, progress: 88, note: 'Heavy bottleneck near Gemini junction' },
+            { name: 'Anna Salai', type: 'Central Arterial', status: 'HIGH', speed: 18, veh: 1520, progress: 88, note: 'Heavy bottleneck near Gemini junction' },
             { name: 'OMR', type: 'IT Expressway', status: 'MODERATE', speed: 31, veh: 980, progress: 55, note: 'Moderate flow near Sholinganallur' },
             { name: 'ECR', type: 'East Coast Road', status: 'LOW', speed: 48, veh: 620, progress: 25, note: 'Free flowing coastal highway' },
             { name: 'Mount Road', type: 'Inner Radial Sector', status: 'HIGH', speed: 20, veh: 1430, progress: 82, note: 'Heavy density at Guindy flyover' }
         ],
-        chartData: [450, 890, 1580, 1100, 720, 1150, 1720, 1420, 850]
+        chartData: [450, 890, 1580, 1100, 720, 1150, 1720, 1420, 850],
+        peakStats: {
+            morning: '1,580 veh/hr',
+            midday: '720 veh/hr',
+            evening: '1,720 veh/hr'
+        },
+        route: {
+            current: 'Anna Salai → Guindy',
+            currentStatus: 'HIGH',
+            currentTime: '42 mins',
+            currentSpeed: '18 km/h',
+            recommended: 'OMR → Velachery',
+            recStatus: 'MODERATE',
+            recTime: '24 mins',
+            recSpeed: '36 km/h',
+            savedTime: '18 minutes'
+        },
+        alternativeRoutes: [
+            {
+                rank: 'Rank #1 (Fastest)',
+                time: '24 mins (Save 18 mins)',
+                title: 'OMR Expressway → Velachery Radial Road',
+                desc: 'Via Taramani Link Rd • Distance: 13.8 km • Avg Speed: 36 km/h • Smooth flow',
+                badgeClass: 'bg-success text-white',
+                btnClass: 'btn-success',
+                target: 'OMR -> Velachery'
+            },
+            {
+                rank: 'Rank #2',
+                time: '27 mins (Save 15 mins)',
+                title: 'Outer Ring Road Express Corridor',
+                desc: 'Via Tambaram Bypass • Distance: 18.6 km • Avg Speed: 52 km/h • Toll ₹45',
+                badgeClass: 'bg-primary text-white',
+                btnClass: 'btn-outline-primary',
+                target: 'Outer Ring Road Bypass'
+            },
+            {
+                rank: 'Rank #3',
+                time: '38 mins (Save 4 mins)',
+                title: 'Mount-Poonamallee High Road Link',
+                desc: 'Via Kathipara Hub • Distance: 13.2 km • Avg Speed: 28 km/h • Moderate queues',
+                badgeClass: 'bg-secondary text-white',
+                btnClass: 'btn-outline-secondary',
+                target: 'Mount-Poonamallee Road'
+            },
+            {
+                rank: 'Original (Congested)',
+                time: '42 mins',
+                title: 'Direct Anna Salai Arterial',
+                desc: 'Direct route • Distance: 9.8 km • Avg Speed: 18 km/h • Heavy bottleneck near Nandanam',
+                badgeClass: 'bg-danger text-white',
+                btnClass: '',
+                isOriginal: true
+            }
+        ],
+        mapSpots: [
+            { name: 'Anna Salai (18 km/h)', status: 'HIGH', delay: '18 mins delay', top: '24%', left: '24%', color: 'red' },
+            { name: 'OMR Expressway', status: 'MODERATE', delay: '6 mins delay', top: '68%', left: '66%', color: 'yellow' },
+            { name: 'ECR Coastal', status: 'LOW', delay: 'Smooth flow', top: '75%', left: '88%', color: 'green' },
+            { name: 'Mount Road Junction', status: 'HIGH', delay: '12 mins delay', top: '52%', left: '56%', color: 'red' },
+            { name: 'Outer Ring Road Flyover', status: 'LOW', delay: 'Free flow', top: '80%', left: '40%', color: 'green' },
+            { name: 'Guindy Overpass', status: 'HIGH', delay: '14 mins delay', top: '38%', left: '46%', color: 'red' }
+        ],
+        mapCorridors: [
+            { d: 'M 120 80 Q 300 220 480 250 T 700 290', stroke: '#ef4444', width: 8, filter: 'redGlow', cls: 'traffic-corridor-flow-red' },
+            { d: 'M 480 250 Q 520 340 580 430', stroke: '#f59e0b', width: 7, filter: 'yellowGlow', cls: 'traffic-corridor-flow-yellow' },
+            { d: 'M 700 290 Q 740 360 760 440', stroke: '#10b981', width: 6, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' },
+            { d: 'M 120 80 L 150 400', stroke: '#ef4444', width: 7, filter: 'redGlow', cls: '' },
+            { d: 'M 300 165 Q 400 80 580 90', stroke: '#10b981', width: 5, filter: 'greenGlow', cls: '' }
+        ],
+        alerts: [
+            { severity: 'HIGH', title: 'Heavy congestion detected on Anna Salai', timestamp: '5 minutes ago', description: 'Vehicle volume spiked 35% above average near Gemini junction.', corridor: 'Anna Salai' },
+            { severity: 'MEDIUM', title: 'Traffic increasing near OMR', timestamp: '12 minutes ago', description: 'Gradual queue formation near Tidel Park IT corridor.', corridor: 'OMR' },
+            { severity: 'LOW', title: 'Traffic flow normal on ECR', timestamp: '25 minutes ago', description: 'Vehicles moving smoothly at ~48 km/h along coastal corridor.', corridor: 'ECR' },
+            { severity: 'HIGH', title: 'Vehicle breakdown near Guindy Flyover', timestamp: '2 minutes ago', description: 'Lane 2 blocked. Traffic patrol response unit en route.', corridor: 'Guindy' }
+        ]
     },
     'Bangalore': {
         traffic: '1,890',
@@ -98,13 +185,97 @@ const CITY_PROFILES = {
         speedDiff: '↓ 24% from normal',
         congestion: 'HIGH',
         accuracy: '95.2%',
+        locations: [
+            'Silk Board Junction',
+            'Outer Ring Road (ORR)',
+            'Electronic City Flyover',
+            'Old Airport Road',
+            'Hosur Road',
+            'Whitefield Main Road',
+            'BTM Layout Inner Ring',
+            'NICE Ring Road'
+        ],
         roads: [
             { name: 'Silk Board', type: 'Outer Ring Rd Junction', status: 'HIGH', speed: 12, veh: 2100, progress: 96, note: 'Severe gridlock at central interchange' },
             { name: 'Outer Ring Road', type: 'IT Corridor', status: 'HIGH', speed: 19, veh: 1750, progress: 86, note: 'Heavy peak queue along Marathahalli' },
-            { name: 'Hosur Road', type: 'Express Arterial', status: 'MODERATE', speed: 32, veh: 1120, progress: 58, note: 'Slow moving commercial freight' },
-            { name: 'MG Road', type: 'CBD Arterial', status: 'LOW', speed: 42, veh: 680, progress: 30, note: 'Metro feeder flow steady' }
+            { name: 'Electronic City Flyover', type: 'Express Elevated', status: 'MODERATE', speed: 42, veh: 1120, progress: 58, note: 'Steady commuter movement towards Phase 1' },
+            { name: 'NICE Ring Road', type: 'Peripheral Tollway', status: 'LOW', speed: 68, veh: 490, progress: 24, note: 'High speed outer bypass flow' }
         ],
-        chartData: [520, 1100, 1890, 1350, 950, 1420, 2050, 1680, 980]
+        chartData: [520, 1100, 1890, 1350, 950, 1420, 2050, 1680, 980],
+        peakStats: {
+            morning: '1,890 veh/hr',
+            midday: '950 veh/hr',
+            evening: '2,050 veh/hr'
+        },
+        route: {
+            current: 'Silk Board → Koramangala',
+            currentStatus: 'HIGH',
+            currentTime: '55 mins',
+            currentSpeed: '12 km/h',
+            recommended: 'BTM 2nd Stage → Inner Ring Bypass',
+            recStatus: 'MODERATE',
+            recTime: '32 mins',
+            recSpeed: '32 km/h',
+            savedTime: '23 minutes'
+        },
+        alternativeRoutes: [
+            {
+                rank: 'Rank #1 (Fastest)',
+                time: '32 mins (Save 23 mins)',
+                title: 'BTM 2nd Stage → Inner Ring Bypass',
+                desc: 'Via Madiwala Underpass • Distance: 10.5 km • Avg Speed: 32 km/h • Smooth flow',
+                badgeClass: 'bg-success text-white',
+                btnClass: 'btn-success',
+                target: 'BTM -> Inner Ring Bypass'
+            },
+            {
+                rank: 'Rank #2',
+                time: '22 mins (Save 33 mins)',
+                title: 'NICE Ring Road Elevated Expressway',
+                desc: 'Via Bannerghatta Link • Distance: 16.2 km • Avg Speed: 65 km/h • Toll ₹60',
+                badgeClass: 'bg-primary text-white',
+                btnClass: 'btn-outline-primary',
+                target: 'NICE Ring Road Express'
+            },
+            {
+                rank: 'Rank #3',
+                time: '45 mins (Save 10 mins)',
+                title: 'Old Airport Road → Domlur Flyover Link',
+                desc: 'Via Indiranagar 100ft Rd • Distance: 9.8 km • Avg Speed: 24 km/h • Steady traffic',
+                badgeClass: 'bg-secondary text-white',
+                btnClass: 'btn-outline-secondary',
+                target: 'Old Airport -> Domlur'
+            },
+            {
+                rank: 'Original (Congested)',
+                time: '55 mins',
+                title: 'Silk Board → Koramangala Outer Ring',
+                desc: 'Direct junction crawl • Distance: 8.2 km • Avg Speed: 12 km/h • Severe gridlock',
+                badgeClass: 'bg-danger text-white',
+                btnClass: '',
+                isOriginal: true
+            }
+        ],
+        mapSpots: [
+            { name: 'Silk Board Junction (12 km/h)', status: 'HIGH', delay: '28 mins delay', top: '65%', left: '52%', color: 'red' },
+            { name: 'ORR Bellandur Tech Park', status: 'HIGH', delay: '21 mins delay', top: '38%', left: '68%', color: 'red' },
+            { name: 'Electronic City Flyover', status: 'MODERATE', delay: '9 mins delay', top: '78%', left: '72%', color: 'yellow' },
+            { name: 'NICE Ring Road Expressway', status: 'LOW', delay: 'Free flow', top: '24%', left: '28%', color: 'green' },
+            { name: 'Old Airport Road', status: 'HIGH', delay: '16 mins delay', top: '44%', left: '40%', color: 'red' },
+            { name: 'Hosur Road Expressway', status: 'MODERATE', delay: '8 mins delay', top: '70%', left: '60%', color: 'yellow' }
+        ],
+        mapCorridors: [
+            { d: 'M 140 100 Q 320 260 520 280 T 720 320', stroke: '#ef4444', width: 9, filter: 'redGlow', cls: 'traffic-corridor-flow-red' },
+            { d: 'M 520 280 Q 560 360 620 440', stroke: '#ef4444', width: 8, filter: 'redGlow', cls: 'traffic-corridor-flow-red' },
+            { d: 'M 220 50 Q 250 200 270 420', stroke: '#f59e0b', width: 7, filter: 'yellowGlow', cls: 'traffic-corridor-flow-yellow' },
+            { d: 'M 80 180 Q 200 350 480 390', stroke: '#10b981', width: 6, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' }
+        ],
+        alerts: [
+            { severity: 'HIGH', title: 'Critical gridlock at Central Silk Board', timestamp: '4 minutes ago', description: 'Speeds reduced to 12 km/h. Bottleneck clearance delay estimated at 28 mins.', corridor: 'Silk Board Junction' },
+            { severity: 'HIGH', title: 'Major slowdown along ORR Bellandur', timestamp: '11 minutes ago', description: 'Tech park commuter surge (+420 veh/hr). Average speed slowed to 16 km/h.', corridor: 'Outer Ring Road (ORR)' },
+            { severity: 'MEDIUM', title: 'Moderate movement on Electronic City Flyover', timestamp: '20 minutes ago', description: 'Vehicles moving steadily at 42 km/h. Fastag toll lanes free-flowing.', corridor: 'Electronic City Flyover' },
+            { severity: 'LOW', title: 'Clear transit on NICE Ring Road Expressway', timestamp: '30 minutes ago', description: 'Free flow cruising recorded at 68 km/h. Zero incidents reported.', corridor: 'NICE Ring Road' }
+        ]
     },
     'Hyderabad': {
         traffic: '1,310',
@@ -112,58 +283,345 @@ const CITY_PROFILES = {
         speedDiff: '↓ 5% from normal',
         congestion: 'MODERATE',
         accuracy: '93.8%',
-        roads: [
-            { name: 'Hitec City Main', type: 'Cyber Corridor', status: 'HIGH', speed: 22, veh: 1480, progress: 79, note: 'Tech park commuter surge' },
-            { name: 'Gachibowli Flyover', type: 'Ring Connector', status: 'MODERATE', speed: 35, veh: 1020, progress: 50, note: 'Steady movement towards ORR' },
-            { name: 'Banjara Hills Rd 1', type: 'Urban Commercial', status: 'LOW', speed: 45, veh: 590, progress: 28, note: 'Flow optimal' },
-            { name: 'Begumpet Airport Rd', type: 'Primary Corridor', status: 'MODERATE', speed: 33, veh: 940, progress: 52, note: 'Traffic steady' }
+        locations: [
+            'HITEC City Main Rd',
+            'Gachibowli Junction',
+            'PVNR Expressway',
+            'Banjara Hills Rd No. 1',
+            'Jubilee Hills Checkpost',
+            'Madhapur Cyber Towers',
+            'Financial District',
+            'Nehru Outer Ring Rd'
         ],
-        chartData: [410, 820, 1420, 990, 680, 1050, 1560, 1280, 760]
+        roads: [
+            { name: 'HITEC City Main', type: 'Cyber Corridor', status: 'HIGH', speed: 21, veh: 1380, progress: 82, note: 'Tech park commuter surge towards Mindspace' },
+            { name: 'Gachibowli Junction', type: 'Ring Connector', status: 'MODERATE', speed: 28, veh: 1110, progress: 62, note: 'Steady movement towards ORR toll plaza' },
+            { name: 'PVNR Expressway', type: 'Airport Elevated', status: 'LOW', speed: 58, veh: 740, progress: 32, note: 'Free-flowing transit to Airport' },
+            { name: 'Jubilee Hills Checkpost', type: 'Urban Commercial', status: 'HIGH', speed: 24, veh: 1290, progress: 76, note: 'Queue formation at Road No. 36 merge' }
+        ],
+        chartData: [410, 820, 1420, 990, 680, 1050, 1560, 1280, 760],
+        peakStats: {
+            morning: '1,420 veh/hr',
+            midday: '680 veh/hr',
+            evening: '1,560 veh/hr'
+        },
+        route: {
+            current: 'Gachibowli → HITEC City',
+            currentStatus: 'HIGH',
+            currentTime: '40 mins',
+            currentSpeed: '21 km/h',
+            recommended: 'Financial District Arterial → Bio Diversity',
+            recStatus: 'LOW',
+            recTime: '24 mins',
+            recSpeed: '45 km/h',
+            savedTime: '16 minutes'
+        },
+        alternativeRoutes: [
+            {
+                rank: 'Rank #1 (Fastest)',
+                time: '24 mins (Save 16 mins)',
+                title: 'Financial District Arterial → Bio Diversity',
+                desc: 'Via Knowledge City Flyover • Distance: 8.1 km • Avg Speed: 45 km/h • Smooth transit',
+                badgeClass: 'bg-success text-white',
+                btnClass: 'btn-success',
+                target: 'Financial District -> Bio Diversity'
+            },
+            {
+                rank: 'Rank #2',
+                time: '18 mins (Save 22 mins)',
+                title: 'Nehru Outer Ring Road (ORR) Express',
+                desc: 'Via Nanakramguda Toll • Distance: 14.5 km • Avg Speed: 72 km/h • Toll ₹30',
+                badgeClass: 'bg-primary text-white',
+                btnClass: 'btn-outline-primary',
+                target: 'Nehru ORR Express'
+            },
+            {
+                rank: 'Rank #3',
+                time: '35 mins (Save 5 mins)',
+                title: 'Banjara Hills Rd No. 1 → Jubilee Checkpost',
+                desc: 'Via Road No. 12 • Distance: 9.2 km • Avg Speed: 29 km/h • Moderate urban flow',
+                badgeClass: 'bg-secondary text-white',
+                btnClass: 'btn-outline-secondary',
+                target: 'Banjara Hills -> Jubilee'
+            },
+            {
+                rank: 'Original (Congested)',
+                time: '40 mins',
+                title: 'Gachibowli → HITEC City Main Rd',
+                desc: 'Cyber Towers direct bottle neck • Distance: 6.8 km • Avg Speed: 21 km/h',
+                badgeClass: 'bg-danger text-white',
+                btnClass: '',
+                isOriginal: true
+            }
+        ],
+        mapSpots: [
+            { name: 'HITEC Cyber Towers (21 km/h)', status: 'HIGH', delay: '22 mins delay', top: '42%', left: '48%', color: 'red' },
+            { name: 'Gachibowli ORR Flyover', status: 'MODERATE', delay: '8 mins delay', top: '68%', left: '32%', color: 'yellow' },
+            { name: 'PVNR Elevated Expressway', status: 'LOW', delay: 'Smooth flow', top: '75%', left: '78%', color: 'green' },
+            { name: 'Jubilee Hills Checkpost', status: 'HIGH', delay: '15 mins delay', top: '28%', left: '62%', color: 'red' },
+            { name: 'Banjara Hills Rd No. 1', status: 'MODERATE', delay: '7 mins delay', top: '34%', left: '38%', color: 'yellow' },
+            { name: 'Nehru Outer Ring Rd', status: 'LOW', delay: 'Free flow', top: '82%', left: '55%', color: 'green' }
+        ],
+        mapCorridors: [
+            { d: 'M 100 120 Q 350 200 460 220 T 680 260', stroke: '#ef4444', width: 8, filter: 'redGlow', cls: 'traffic-corridor-flow-red' },
+            { d: 'M 460 220 Q 490 320 540 420', stroke: '#f59e0b', width: 7, filter: 'yellowGlow', cls: 'traffic-corridor-flow-yellow' },
+            { d: 'M 200 80 Q 420 120 620 140', stroke: '#10b981', width: 6, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' },
+            { d: 'M 80 250 Q 320 380 650 390', stroke: '#10b981', width: 6, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' }
+        ],
+        alerts: [
+            { severity: 'HIGH', title: 'Severe bottleneck at HITEC Cyber Towers', timestamp: '3 minutes ago', description: 'Average crawl speed 21 km/h. Delays of 22 mins reported towards Mindspace.', corridor: 'HITEC City Main Rd' },
+            { severity: 'MEDIUM', title: 'Heavy commuter volume near Gachibowli Junction', timestamp: '10 minutes ago', description: 'Dense traffic flow at 28 km/h. Automated adaptive signal extension active.', corridor: 'Gachibowli Junction' },
+            { severity: 'LOW', title: 'Smooth transit on PVNR Elevated Expressway', timestamp: '18 minutes ago', description: 'High-speed free flow at 58 km/h towards Rajiv Gandhi International Airport.', corridor: 'PVNR Expressway' },
+            { severity: 'HIGH', title: 'Congestion spike near Jubilee Hills Checkpost', timestamp: '7 minutes ago', description: 'Vehicles queuing at 24 km/h. Traffic wardens adjusting lane flow.', corridor: 'Jubilee Hills Checkpost' }
+        ]
     },
     'Coimbatore': {
         traffic: '780',
-        avgSpeed: '44',
-        speedDiff: '↑ 3% from normal',
+        avgSpeed: '42',
+        speedDiff: '↑ 2% from normal',
         congestion: 'LOW',
         accuracy: '96.1%',
-        roads: [
-            { name: 'Avinashi Road', type: 'Airport Corridor', status: 'MODERATE', speed: 38, veh: 890, progress: 48, note: 'Flyover construction lane merge' },
-            { name: 'Trichy Road', type: 'Arterial Link', status: 'LOW', speed: 46, veh: 580, progress: 24, note: 'Smooth progression' },
-            { name: 'Mettupalayam Rd', type: 'Northern Arterial', status: 'LOW', speed: 49, veh: 510, progress: 20, note: 'No bottlenecks detected' },
-            { name: 'Gandhipuram Hub', type: 'Central Ring', status: 'MODERATE', speed: 32, veh: 740, progress: 44, note: 'Bus terminal convergence' }
+        locations: [
+            'Avinashi Road',
+            'Trichy Road',
+            'Sathy Road',
+            'Mettupalayam Road',
+            'Gandhipuram Cross Cut',
+            'Peelamedu Main Road',
+            'Ramanathapuram Junction',
+            'L&T Bypass Road'
         ],
-        chartData: [280, 540, 980, 710, 480, 690, 1020, 820, 460]
+        roads: [
+            { name: 'Avinashi Road', type: 'Airport Corridor', status: 'MODERATE', speed: 36, veh: 890, progress: 48, note: 'Elevated flyover construction lane merge' },
+            { name: 'Trichy Road', type: 'Arterial Link', status: 'LOW', speed: 46, veh: 610, progress: 28, note: 'Smooth progression along bypass' },
+            { name: 'Mettupalayam Road', type: 'Northern Arterial', status: 'MODERATE', speed: 33, veh: 790, progress: 45, note: 'Steady commercial flow' },
+            { name: 'Gandhipuram Cross Cut', type: 'Central Ring', status: 'HIGH', speed: 19, veh: 1040, progress: 75, note: 'Commercial and bus terminal rush' }
+        ],
+        chartData: [260, 480, 840, 990, 780, 620, 880, 1080, 460],
+        peakStats: {
+            morning: '840 veh/hr',
+            midday: '560 veh/hr',
+            evening: '1,080 veh/hr'
+        },
+        route: {
+            current: 'Gandhipuram → Peelamedu',
+            currentStatus: 'MODERATE',
+            currentTime: '28 mins',
+            currentSpeed: '24 km/h',
+            recommended: 'Sathy Road → Circuit Bypass',
+            recStatus: 'LOW',
+            recTime: '18 mins',
+            recSpeed: '44 km/h',
+            savedTime: '10 minutes'
+        },
+        alternativeRoutes: [
+            {
+                rank: 'Rank #1 (Fastest)',
+                time: '18 mins (Save 10 mins)',
+                title: 'Sathy Road → Circuit Bypass',
+                desc: 'Via Ganapathy Link • Distance: 8.9 km • Avg Speed: 44 km/h • Smooth low traffic',
+                badgeClass: 'bg-success text-white',
+                btnClass: 'btn-success',
+                target: 'Sathy Road -> Circuit Bypass'
+            },
+            {
+                rank: 'Rank #2',
+                time: '15 mins (Save 13 mins)',
+                title: 'L&T Bypass Expressway Corridor',
+                desc: 'Via Eachanari • Distance: 13.4 km • Avg Speed: 62 km/h • Toll ₹35',
+                badgeClass: 'bg-primary text-white',
+                btnClass: 'btn-outline-primary',
+                target: 'L&T Bypass Expressway'
+            },
+            {
+                rank: 'Rank #3',
+                time: '26 mins (Save 2 mins)',
+                title: 'Trichy Road → Ramanathapuram Link',
+                desc: 'Via Sungam Flyover • Distance: 8.1 km • Avg Speed: 34 km/h • Steady flow',
+                badgeClass: 'bg-secondary text-white',
+                btnClass: 'btn-outline-secondary',
+                target: 'Trichy Road -> Ramanathapuram'
+            },
+            {
+                rank: 'Original (Congested)',
+                time: '28 mins',
+                title: 'Gandhipuram → Peelamedu Main Rd',
+                desc: 'Commercial market congestion • Distance: 7.5 km • Avg Speed: 24 km/h',
+                badgeClass: 'bg-warning text-dark',
+                btnClass: '',
+                isOriginal: true
+            }
+        ],
+        mapSpots: [
+            { name: 'Gandhipuram Cross Cut (19 km/h)', status: 'HIGH', delay: '15 mins delay', top: '45%', left: '48%', color: 'red' },
+            { name: 'Avinashi Road Flyover', status: 'MODERATE', delay: '7 mins delay', top: '32%', left: '65%', color: 'yellow' },
+            { name: 'Trichy Road Expressway', status: 'LOW', delay: 'Smooth flow', top: '68%', left: '76%', color: 'green' },
+            { name: 'L&T Bypass Expressway', status: 'LOW', delay: 'No delay', top: '74%', left: '30%', color: 'green' },
+            { name: 'Sathy Road Link', status: 'LOW', delay: 'Free flow', top: '22%', left: '40%', color: 'green' },
+            { name: 'Mettupalayam Junction', status: 'MODERATE', delay: '6 mins delay', top: '55%', left: '35%', color: 'yellow' }
+        ],
+        mapCorridors: [
+            { d: 'M 160 120 Q 340 180 480 200 T 690 240', stroke: '#f59e0b', width: 7, filter: 'yellowGlow', cls: 'traffic-corridor-flow-yellow' },
+            { d: 'M 480 200 L 510 390', stroke: '#ef4444', width: 7, filter: 'redGlow', cls: 'traffic-corridor-flow-red' },
+            { d: 'M 100 280 Q 300 360 620 370', stroke: '#10b981', width: 6, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' },
+            { d: 'M 250 60 Q 420 80 580 90', stroke: '#10b981', width: 5, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' }
+        ],
+        alerts: [
+            { severity: 'HIGH', title: 'Commercial congestion at Gandhipuram Cross Cut', timestamp: '8 minutes ago', description: 'Vehicles slowed to 19 km/h. Local traffic wardens assisting pedestrian crossings.', corridor: 'Gandhipuram Cross Cut' },
+            { severity: 'MEDIUM', title: 'Moderate movement on Avinashi Road corridor', timestamp: '15 minutes ago', description: 'Speed averaged at 36 km/h. Signal timings optimized for airport corridor.', corridor: 'Avinashi Road' },
+            { severity: 'LOW', title: 'Clear transit on Trichy Road bypass', timestamp: '28 minutes ago', description: 'Steady free flow at 46 km/h across both directions.', corridor: 'Trichy Road' },
+            { severity: 'LOW', title: 'Free flow on L&T Bypass Expressway', timestamp: '35 minutes ago', description: 'Optimal speed at 64 km/h with zero hold-ups.', corridor: 'L&T Bypass Road' }
+        ]
     },
     'Madurai': {
-        traffic: '690',
-        avgSpeed: '41',
-        speedDiff: '↓ 2% from normal',
+        traffic: '640',
+        avgSpeed: '40',
+        speedDiff: '↑ 5% from normal',
         congestion: 'LOW',
-        accuracy: '95.0%',
-        roads: [
-            { name: 'KK Nagar Main', type: 'Collector Arterial', status: 'LOW', speed: 45, veh: 490, progress: 22, note: 'Clear road conditions' },
-            { name: 'Simmakkal Ring', type: 'Old City Corridor', status: 'MODERATE', speed: 28, veh: 820, progress: 54, note: 'Market area pedestrian density' },
-            { name: 'Bypass Road', type: 'National Highway Link', status: 'LOW', speed: 52, veh: 410, progress: 18, note: 'High speed transit' },
-            { name: 'Goripalayam Jct', type: 'Central Bridge Hub', status: 'MODERATE', speed: 30, veh: 780, progress: 50, note: 'Moderate intersection queues' }
+        accuracy: '95.5%',
+        locations: [
+            'Goripalayam Junction',
+            'Simmakkal Circle',
+            'Ring Road Bypass',
+            'TPK Road',
+            'Alagarkoil Road',
+            'Kalavasal Junction',
+            'Mattuthavani Hub',
+            'Vaigai River North Bank'
         ],
-        chartData: [230, 480, 890, 620, 410, 590, 920, 730, 390]
+        roads: [
+            { name: 'Goripalayam Junction', type: 'Bridge Convergence', status: 'HIGH', speed: 17, veh: 990, progress: 74, note: 'Vaigai bridge intersection slow movement' },
+            { name: 'Simmakkal Circle', type: 'Old City Hub', status: 'MODERATE', speed: 25, veh: 750, progress: 52, note: 'Market area pedestrian density' },
+            { name: 'Ring Road Bypass', type: 'National Highway', status: 'LOW', speed: 55, veh: 410, progress: 20, note: 'High speed outer bypass flow' },
+            { name: 'Kalavasal Junction', type: 'Radial Intersection', status: 'MODERATE', speed: 30, veh: 710, progress: 48, note: 'Steady movement towards Theni highway' }
+        ],
+        chartData: [210, 390, 710, 850, 670, 530, 760, 930, 390],
+        peakStats: {
+            morning: '710 veh/hr',
+            midday: '490 veh/hr',
+            evening: '930 veh/hr'
+        },
+        route: {
+            current: 'Goripalayam → Mattuthavani',
+            currentStatus: 'HIGH',
+            currentTime: '32 mins',
+            currentSpeed: '19 km/h',
+            recommended: 'Vaigai River North Bank Road',
+            recStatus: 'LOW',
+            recTime: '19 mins',
+            recSpeed: '42 km/h',
+            savedTime: '13 minutes'
+        },
+        alternativeRoutes: [
+            {
+                rank: 'Rank #1 (Fastest)',
+                time: '19 mins (Save 13 mins)',
+                title: 'Vaigai River North Bank Road',
+                desc: 'Along River Bund • Distance: 7.1 km • Avg Speed: 42 km/h • Low traffic',
+                badgeClass: 'bg-success text-white',
+                btnClass: 'btn-success',
+                target: 'Vaigai River North Bank'
+            },
+            {
+                rank: 'Rank #2',
+                time: '16 mins (Save 16 mins)',
+                title: 'Madurai Ring Road Bypass',
+                desc: 'Via Viraganoor • Distance: 11.8 km • Avg Speed: 58 km/h • Toll ₹25',
+                badgeClass: 'bg-primary text-white',
+                btnClass: 'btn-outline-primary',
+                target: 'Madurai Ring Road Bypass'
+            },
+            {
+                rank: 'Rank #3',
+                time: '27 mins (Save 5 mins)',
+                title: 'Alagarkoil Road Link',
+                desc: 'Via K.Pudur • Distance: 6.8 km • Avg Speed: 32 km/h • Normal municipal flow',
+                badgeClass: 'bg-secondary text-white',
+                btnClass: 'btn-outline-secondary',
+                target: 'Alagarkoil Road'
+            },
+            {
+                rank: 'Original (Congested)',
+                time: '32 mins',
+                title: 'Goripalayam → Mattuthavani Junction',
+                desc: 'Heavy city bus traffic crawl • Distance: 6.2 km • Avg Speed: 19 km/h',
+                badgeClass: 'bg-danger text-white',
+                btnClass: '',
+                isOriginal: true
+            }
+        ],
+        mapSpots: [
+            { name: 'Goripalayam Junction (17 km/h)', status: 'HIGH', delay: '17 mins delay', top: '46%', left: '50%', color: 'red' },
+            { name: 'Simmakkal Circle', status: 'MODERATE', delay: '8 mins delay', top: '62%', left: '42%', color: 'yellow' },
+            { name: 'Ring Road Bypass', status: 'LOW', delay: 'No delay', top: '74%', left: '78%', color: 'green' },
+            { name: 'Kalavasal Junction', status: 'MODERATE', delay: '6 mins delay', top: '30%', left: '32%', color: 'yellow' },
+            { name: 'TPK Road Arterial', status: 'LOW', delay: 'Smooth flow', top: '68%', left: '60%', color: 'green' },
+            { name: 'Alagarkoil Corridor', status: 'LOW', delay: 'Free flow', top: '25%', left: '58%', color: 'green' }
+        ],
+        mapCorridors: [
+            { d: 'M 150 140 Q 300 240 450 250 T 670 290', stroke: '#ef4444', width: 7, filter: 'redGlow', cls: 'traffic-corridor-flow-red' },
+            { d: 'M 450 250 Q 480 340 520 420', stroke: '#f59e0b', width: 6, filter: 'yellowGlow', cls: 'traffic-corridor-flow-yellow' },
+            { d: 'M 90 280 Q 280 360 620 370', stroke: '#10b981', width: 6, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' },
+            { d: 'M 220 70 Q 380 90 540 100', stroke: '#10b981', width: 5, filter: 'greenGlow', cls: 'traffic-corridor-flow-green' }
+        ],
+        alerts: [
+            { severity: 'HIGH', title: 'High traffic density near Goripalayam Junction', timestamp: '6 minutes ago', description: 'Bridge intersection delays recorded with vehicles moving at 17 km/h.', corridor: 'Goripalayam Junction' },
+            { severity: 'MEDIUM', title: 'Market crowd rush at Simmakkal Circle', timestamp: '14 minutes ago', description: 'Pedestrian influx and slow moving transit at 25 km/h.', corridor: 'Simmakkal Circle' },
+            { severity: 'LOW', title: 'High speed flow on Ring Road Bypass', timestamp: '22 minutes ago', description: 'Optimal travel speed at 55 km/h. Clear across all lanes.', corridor: 'Ring Road Bypass' },
+            { severity: 'MEDIUM', title: 'Junction queue at Kalavasal intersection', timestamp: '30 minutes ago', description: 'Traffic moving steadily with 6 minutes signal wait.', corridor: 'Kalavasal Junction' }
+        ]
     }
 };
 
-// Historical traffic log records (12 realistic rows)
+// Historical traffic log records spanning monitored cities
 const HISTORICAL_DATA_STORE = [
-    { id: 1, date: '2026-08-25', time: '08:30', location: 'Anna Salai', vehicles: 1540, speed: 17, weather: 'Clear', congestion: 'HIGH' },
-    { id: 2, date: '2026-08-25', time: '09:15', location: 'OMR', vehicles: 1210, speed: 26, weather: 'Cloudy', congestion: 'MODERATE' },
-    { id: 3, date: '2026-08-25', time: '10:00', location: 'ECR', vehicles: 590, speed: 50, weather: 'Clear', congestion: 'LOW' },
-    { id: 4, date: '2026-08-25', time: '11:30', location: 'Mount Road', vehicles: 1390, speed: 21, weather: 'Clear', congestion: 'HIGH' },
-    { id: 5, date: '2026-08-25', time: '13:00', location: 'Guindy', vehicles: 710, speed: 42, weather: 'Cloudy', congestion: 'LOW' },
-    { id: 6, date: '2026-08-24', time: '18:45', location: 'Anna Salai', vehicles: 1680, speed: 14, weather: 'Rain', congestion: 'HIGH' },
-    { id: 7, date: '2026-08-24', time: '19:30', location: 'OMR', vehicles: 1450, speed: 22, weather: 'Rain', congestion: 'HIGH' },
-    { id: 8, date: '2026-08-24', time: '20:15', location: 'Velachery', vehicles: 1100, speed: 29, weather: 'Heavy Rain', congestion: 'MODERATE' },
-    { id: 9, date: '2026-08-24', time: '14:20', location: 'ECR', vehicles: 640, speed: 48, weather: 'Clear', congestion: 'LOW' },
-    { id: 10, date: '2026-08-23', time: '17:50', location: 'Mount Road', vehicles: 1520, speed: 19, weather: 'Clear', congestion: 'HIGH' },
-    { id: 11, date: '2026-08-23', time: '09:00', location: 'Guindy', vehicles: 1380, speed: 23, weather: 'Cloudy', congestion: 'HIGH' },
-    { id: 12, date: '2026-08-23', time: '12:00', location: 'Velachery', vehicles: 680, speed: 44, weather: 'Clear', congestion: 'LOW' }
+    // Chennai
+    { id: 1, city: 'Chennai', date: '2026-08-25', time: '08:30', location: 'Anna Salai', vehicles: 1540, speed: 17, weather: 'Clear', congestion: 'HIGH' },
+    { id: 2, city: 'Chennai', date: '2026-08-25', time: '09:15', location: 'OMR', vehicles: 1210, speed: 26, weather: 'Cloudy', congestion: 'MODERATE' },
+    { id: 3, city: 'Chennai', date: '2026-08-25', time: '10:00', location: 'ECR', vehicles: 590, speed: 50, weather: 'Clear', congestion: 'LOW' },
+    { id: 4, city: 'Chennai', date: '2026-08-25', time: '11:30', location: 'Mount Road', vehicles: 1390, speed: 21, weather: 'Clear', congestion: 'HIGH' },
+    { id: 5, city: 'Chennai', date: '2026-08-25', time: '13:00', location: 'Guindy Junction', vehicles: 710, speed: 42, weather: 'Cloudy', congestion: 'LOW' },
+    { id: 6, city: 'Chennai', date: '2026-08-24', time: '18:45', location: 'Anna Salai', vehicles: 1680, speed: 14, weather: 'Rain', congestion: 'HIGH' },
+    { id: 7, city: 'Chennai', date: '2026-08-24', time: '19:30', location: 'OMR', vehicles: 1450, speed: 22, weather: 'Rain', congestion: 'HIGH' },
+    { id: 8, city: 'Chennai', date: '2026-08-24', time: '20:15', location: 'Velachery Main Road', vehicles: 1100, speed: 29, weather: 'Heavy Rain', congestion: 'MODERATE' },
+
+    // Bangalore
+    { id: 9, city: 'Bangalore', date: '2026-08-25', time: '08:45', location: 'Silk Board Junction', vehicles: 2100, speed: 12, weather: 'Clear', congestion: 'HIGH' },
+    { id: 10, city: 'Bangalore', date: '2026-08-25', time: '09:30', location: 'Outer Ring Road (ORR)', vehicles: 1820, speed: 18, weather: 'Cloudy', congestion: 'HIGH' },
+    { id: 11, city: 'Bangalore', date: '2026-08-25', time: '10:15', location: 'Electronic City Flyover', vehicles: 1120, speed: 42, weather: 'Clear', congestion: 'MODERATE' },
+    { id: 12, city: 'Bangalore', date: '2026-08-25', time: '12:00', location: 'Old Airport Road', vehicles: 1350, speed: 22, weather: 'Clear', congestion: 'HIGH' },
+    { id: 13, city: 'Bangalore', date: '2026-08-24', time: '18:30', location: 'Silk Board Junction', vehicles: 2280, speed: 10, weather: 'Rain', congestion: 'HIGH' },
+    { id: 14, city: 'Bangalore', date: '2026-08-24', time: '19:15', location: 'NICE Ring Road', vehicles: 520, speed: 68, weather: 'Rain', congestion: 'LOW' },
+    { id: 15, city: 'Bangalore', date: '2026-08-24', time: '20:00', location: 'Hosur Road', vehicles: 1290, speed: 30, weather: 'Cloudy', congestion: 'MODERATE' },
+    { id: 16, city: 'Bangalore', date: '2026-08-24', time: '21:00', location: 'Whitefield Main Road', vehicles: 1420, speed: 20, weather: 'Clear', congestion: 'HIGH' },
+
+    // Hyderabad
+    { id: 17, city: 'Hyderabad', date: '2026-08-25', time: '08:30', location: 'HITEC City Main Rd', vehicles: 1480, speed: 21, weather: 'Clear', congestion: 'HIGH' },
+    { id: 18, city: 'Hyderabad', date: '2026-08-25', time: '09:20', location: 'Gachibowli Junction', vehicles: 1110, speed: 28, weather: 'Clear', congestion: 'MODERATE' },
+    { id: 19, city: 'Hyderabad', date: '2026-08-25', time: '10:45', location: 'PVNR Expressway', vehicles: 740, speed: 58, weather: 'Clear', congestion: 'LOW' },
+    { id: 20, city: 'Hyderabad', date: '2026-08-25', time: '12:30', location: 'Banjara Hills Rd No. 1', vehicles: 920, speed: 34, weather: 'Cloudy', congestion: 'MODERATE' },
+    { id: 21, city: 'Hyderabad', date: '2026-08-24', time: '18:15', location: 'Jubilee Hills Checkpost', vehicles: 1390, speed: 23, weather: 'Rain', congestion: 'HIGH' },
+    { id: 22, city: 'Hyderabad', date: '2026-08-24', time: '19:00', location: 'HITEC City Main Rd', vehicles: 1620, speed: 19, weather: 'Rain', congestion: 'HIGH' },
+    { id: 23, city: 'Hyderabad', date: '2026-08-24', time: '20:10', location: 'Nehru Outer Ring Rd', vehicles: 480, speed: 75, weather: 'Clear', congestion: 'LOW' },
+    { id: 24, city: 'Hyderabad', date: '2026-08-24', time: '21:30', location: 'Madhapur Cyber Towers', vehicles: 1250, speed: 25, weather: 'Clear', congestion: 'MODERATE' },
+
+    // Coimbatore
+    { id: 25, city: 'Coimbatore', date: '2026-08-25', time: '08:40', location: 'Avinashi Road', vehicles: 890, speed: 36, weather: 'Clear', congestion: 'MODERATE' },
+    { id: 26, city: 'Coimbatore', date: '2026-08-25', time: '09:30', location: 'Gandhipuram Cross Cut', vehicles: 1040, speed: 19, weather: 'Clear', congestion: 'HIGH' },
+    { id: 27, city: 'Coimbatore', date: '2026-08-25', time: '10:50', location: 'Trichy Road', vehicles: 610, speed: 46, weather: 'Cloudy', congestion: 'LOW' },
+    { id: 28, city: 'Coimbatore', date: '2026-08-25', time: '13:00', location: 'Sathy Road', vehicles: 580, speed: 44, weather: 'Clear', congestion: 'LOW' },
+    { id: 29, city: 'Coimbatore', date: '2026-08-24', time: '18:20', location: 'Gandhipuram Cross Cut', vehicles: 1180, speed: 17, weather: 'Rain', congestion: 'HIGH' },
+    { id: 30, city: 'Coimbatore', date: '2026-08-24', time: '19:40', location: 'L&T Bypass Road', vehicles: 420, speed: 64, weather: 'Clear', congestion: 'LOW' },
+    { id: 31, city: 'Coimbatore', date: '2026-08-24', time: '20:30', location: 'Mettupalayam Road', vehicles: 790, speed: 33, weather: 'Clear', congestion: 'MODERATE' },
+
+    // Madurai
+    { id: 32, city: 'Madurai', date: '2026-08-25', time: '08:30', location: 'Goripalayam Junction', vehicles: 990, speed: 17, weather: 'Clear', congestion: 'HIGH' },
+    { id: 33, city: 'Madurai', date: '2026-08-25', time: '09:45', location: 'Simmakkal Circle', vehicles: 750, speed: 25, weather: 'Clear', congestion: 'MODERATE' },
+    { id: 34, city: 'Madurai', date: '2026-08-25', time: '11:15', location: 'Ring Road Bypass', vehicles: 410, speed: 55, weather: 'Clear', congestion: 'LOW' },
+    { id: 35, city: 'Madurai', date: '2026-08-25', time: '13:30', location: 'TPK Road', vehicles: 490, speed: 45, weather: 'Cloudy', congestion: 'LOW' },
+    { id: 36, city: 'Madurai', date: '2026-08-24', time: '18:00', location: 'Goripalayam Junction', vehicles: 1080, speed: 15, weather: 'Rain', congestion: 'HIGH' },
+    { id: 37, city: 'Madurai', date: '2026-08-24', time: '19:15', location: 'Kalavasal Junction', vehicles: 780, speed: 28, weather: 'Clear', congestion: 'MODERATE' },
+    { id: 38, city: 'Madurai', date: '2026-08-24', time: '20:30', location: 'Alagarkoil Road', vehicles: 430, speed: 48, weather: 'Clear', congestion: 'LOW' }
 ];
 
 // Active filtered data for historical table
@@ -345,6 +803,9 @@ function initTrafficChart(city = 'Chennai') {
             }
         }
     });
+
+    // Update peak stat cards below chart
+    updatePeakForecastStats(city);
 }
 
 function updateTrafficChartTheme(theme) {
@@ -390,7 +851,8 @@ async function checkBackendHealth() {
             isBackendLive = true;
             const statusLabel = document.querySelector('.status-indicator-pill .status-label');
             if (statusLabel) {
-                statusLabel.textContent = 'System Online • ML Backend (Port 8000)';
+                statusLabel.textContent = 'ML Online • 8000';
+                statusLabel.parentElement?.setAttribute('title', 'System Online • ML Backend connected on Port 8000');
             }
             console.log('SmartTraffic AI: Connected to Python FastAPI backend.');
         }
@@ -400,6 +862,15 @@ async function checkBackendHealth() {
     }
 }
 checkBackendHealth();
+
+const predLocationInput = document.getElementById('predLocation');
+if (predLocationInput) {
+    predLocationInput.addEventListener('change', (e) => {
+        const newLoc = e.target.value;
+        const resTitle = document.getElementById('resLocationTitle');
+        if (resTitle) resTitle.textContent = newLoc;
+    });
+}
 
 const predictionForm = document.getElementById('trafficPredictionForm');
 if (predictionForm) {
@@ -451,16 +922,21 @@ if (predictionForm) {
 
             if (res.ok) {
                 const data = await res.json();
+                const advisoryDesc = data.smart_advisory || (data.advisory ? data.advisory.description : `Traffic flow advisory active for ${location}.`);
+                const advisoryTitle = (data.advisory && data.advisory.title) ? data.advisory.title : (data.congestion_level === 'HIGH' ? 'High Congestion Warning:' : data.congestion_level === 'MODERATE' ? 'Moderate Flow Alert:' : 'Smooth Flow Projected:');
+                const riskPct = data.risk_percentage || (data.congestion_level === 'HIGH' ? 88 : data.congestion_level === 'MODERATE' ? 55 : 24);
+                const modelStr = (data.model_metadata && data.model_metadata.architecture) ? data.model_metadata.architecture : 'Ensemble ML Pipeline';
+
                 predictionResult = {
                     volume: data.predicted_volume,
                     speed: data.expected_speed,
                     congestionLevel: data.congestion_level,
-                    riskPercentage: data.risk_percentage,
+                    riskPercentage: riskPct,
                     confidenceScore: data.confidence_score,
-                    insightTitle: data.advisory.title,
-                    insightDesc: data.advisory.description,
+                    insightTitle: advisoryTitle,
+                    insightDesc: advisoryDesc,
                     isLiveBackend: true,
-                    modelName: data.model_info.name
+                    modelName: modelStr
                 };
                 usedBackend = true;
             }
@@ -564,19 +1040,19 @@ function calculateRealisticTrafficPrediction(location, timeStr, weather, dayType
 
     // 5. Determine Congestion Level and Risk Factor %
     let congestionLevel = 'LOW';
-    let riskPercentage = 30;
-    let insightDesc = 'Traffic volume is within optimal capacity. Steady throughput expected.';
+    let riskPercentage = 24;
+    let insightDesc = `Traffic volume is within optimal capacity along ${location}. Steady throughput expected.`;
     let insightTitle = 'Smooth Flow Projected:';
 
     if (baseVolume >= 1350 || baseSpeed <= 22) {
         congestionLevel = 'HIGH';
         riskPercentage = Math.min(96, Math.floor(75 + (baseVolume / 70)));
-        insightDesc = `Severe arterial load forecasted. AI recommends dispatching traffic signal priority timing (+15s green wave).`;
+        insightDesc = `Severe arterial load forecasted for ${location}. AI recommends extending signal green wave by +25s and diverting vehicles to outer bypass.`;
         insightTitle = 'High Congestion Warning:';
     } else if (baseVolume >= 850 || baseSpeed <= 33) {
         congestionLevel = 'MODERATE';
         riskPercentage = Math.floor(45 + (baseVolume / 100));
-        insightDesc = 'Moderate queueing likely at major intersections. Consider alternate radial routes if travelling urgent.';
+        insightDesc = `Moderate vehicle queueing building up along ${location}. Synchronize arterial signal corridors to maintain uniform throughput.`;
         insightTitle = 'Moderate Flow Alert:';
     }
 
@@ -644,26 +1120,46 @@ function renderPredictionResults(location, time, dayType, result) {
    ========================================================================== */
 function initCitySelector() {
     const selector = document.getElementById('citySelector');
-    if (!selector) return;
+    const topbarSelector = document.getElementById('topbarCitySelector');
 
-    selector.addEventListener('change', (e) => {
-        const selectedCity = e.target.value;
+    function handleCityChange(selectedCity) {
+        if (selector && selector.value !== selectedCity) selector.value = selectedCity;
+        if (topbarSelector && topbarSelector.value !== selectedCity) topbarSelector.value = selectedCity;
         updateCityTelemetry(selectedCity);
         showGenericToast(`Switched active monitoring zone to ${selectedCity}`);
-    });
+    }
+
+    if (selector) {
+        selector.addEventListener('change', (e) => handleCityChange(e.target.value));
+    }
+    if (topbarSelector) {
+        topbarSelector.addEventListener('change', (e) => handleCityChange(e.target.value));
+    }
 }
 
 function updateCityTelemetry(city) {
     const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
 
-    // Update Summary cards
-    document.getElementById('statCurrentTraffic').innerHTML = `${profile.traffic} <span class="stat-unit">vehicles/hr</span>`;
-    document.getElementById('statAvgSpeed').innerHTML = `${profile.avgSpeed} <span class="stat-unit">km/h</span>`;
-    document.getElementById('statSpeedStatus').innerHTML = `<i class="bi bi-speedometer me-1"></i>${profile.speedDiff}`;
-    document.getElementById('statCongestionLevel').textContent = profile.congestion;
-    document.getElementById('statAccuracy').textContent = profile.accuracy;
+    // Sync select dropdowns
+    const selector = document.getElementById('citySelector');
+    const topbarSelector = document.getElementById('topbarCitySelector');
+    if (selector && selector.value !== city) selector.value = city;
+    if (topbarSelector && topbarSelector.value !== city) topbarSelector.value = city;
 
-    // Update Road Status Overview Cards
+    // 1. Update Summary stats cards
+    const statTraffic = document.getElementById('statCurrentTraffic');
+    const statSpeed = document.getElementById('statAvgSpeed');
+    const statSpeedStatus = document.getElementById('statSpeedStatus');
+    const statCongestion = document.getElementById('statCongestionLevel');
+    const statAccuracy = document.getElementById('statAccuracy');
+
+    if (statTraffic) statTraffic.innerHTML = `${profile.traffic} <span class="stat-unit">vehicles/hr</span>`;
+    if (statSpeed) statSpeed.innerHTML = `${profile.avgSpeed} <span class="stat-unit">km/h</span>`;
+    if (statSpeedStatus) statSpeedStatus.innerHTML = `<i class="bi bi-speedometer me-1"></i>${profile.speedDiff}`;
+    if (statCongestion) statCongestion.textContent = profile.congestion;
+    if (statAccuracy) statAccuracy.textContent = profile.accuracy;
+
+    // 2. Update Road Status Overview Cards
     const container = document.getElementById('roadCardsContainer');
     if (container && profile.roads) {
         container.innerHTML = '';
@@ -718,8 +1214,273 @@ function updateCityTelemetry(city) {
         });
     }
 
-    // Re-render Forecast Chart
+    // 3. Update AI Traffic Prediction Locations Dropdown & Forecast Result
+    updatePredictionLocationsForCity(city);
+
+    // 4. Update Volume Forecast Chart & Peak Stats
     initTrafficChart(city);
+    updatePeakForecastStats(city);
+
+    // 5. Update Smart Route Recommendation & Alternative Routes Modal
+    updateRouteRecommendationsForCity(city);
+
+    // 6. Update Traffic Map (Pins, Corridors, Title)
+    updateTrafficMapForCity(city);
+
+    // 7. Update Recent Congestion Alerts & Notifications
+    updateCongestionAlertsForCity(city);
+
+    // 8. Update Historical Data Table & Location Filter
+    updateHistoricalTableForCity(city);
+
+    // 9. Sync with backend if available
+    syncCityWithBackend(city);
+}
+
+function updatePredictionLocationsForCity(city) {
+    const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
+    const locSelect = document.getElementById('predLocation');
+    if (!locSelect) return;
+
+    const locations = profile.locations || [];
+    locSelect.innerHTML = locations.map((loc, idx) => `
+        <option value="${loc}" ${idx === 0 ? 'selected' : ''}>${loc}</option>
+    `).join('');
+
+    const defaultLoc = locations[0] || city;
+    const resTitle = document.getElementById('resLocationTitle');
+    if (resTitle) resTitle.textContent = defaultLoc;
+
+    // Re-simulate initial forecast card values for defaultLoc
+    const timeVal = document.getElementById('predTime')?.value || '18:30';
+    const weatherVal = document.getElementById('predWeather')?.value || 'Clear';
+    const dayTypeVal = document.getElementById('predDayType')?.value || 'Weekday';
+    const roadTypeVal = document.getElementById('predRoadType')?.value || 'Main Road';
+
+    const defaultResult = calculateRealisticTrafficPrediction(defaultLoc, timeVal, weatherVal, dayTypeVal, roadTypeVal);
+    renderPredictionResults(defaultLoc, timeVal, dayTypeVal, defaultResult);
+}
+
+function updatePeakForecastStats(city) {
+    const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
+    const stats = profile.peakStats || { morning: '1,580 veh/hr', midday: '720 veh/hr', evening: '1,720 veh/hr' };
+
+    const morningEl = document.getElementById('chartMorningPeak');
+    const middayEl = document.getElementById('chartMiddayPeak');
+    const eveningEl = document.getElementById('chartEveningPeak');
+
+    if (morningEl) morningEl.textContent = stats.morning;
+    if (middayEl) middayEl.textContent = stats.midday;
+    if (eveningEl) eveningEl.textContent = stats.evening;
+}
+
+function updateRouteRecommendationsForCity(city) {
+    const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
+    const route = profile.route;
+    if (!route) return;
+
+    // Current route card
+    const curTitle = document.getElementById('smartRouteCurrentTitle');
+    const curStatus = document.getElementById('smartRouteCurrentStatus');
+    const curTime = document.getElementById('smartRouteCurrentTime');
+    const curSpeed = document.getElementById('smartRouteCurrentSpeed');
+
+    if (curTitle) curTitle.innerHTML = `<i class="bi bi-geo-alt-fill text-danger me-1"></i>${route.current}`;
+    if (curStatus) {
+        curStatus.textContent = route.currentStatus;
+        curStatus.className = `badge ${route.currentStatus === 'HIGH' ? 'bg-danger text-white' : 'bg-warning text-dark'} rounded-pill smaller`;
+    }
+    if (curTime) curTime.textContent = route.currentTime;
+    if (curSpeed) curSpeed.textContent = route.currentSpeed;
+
+    // Recommended route card
+    const recTitle = document.getElementById('smartRouteRecTitle');
+    const recStatus = document.getElementById('smartRouteRecStatus');
+    const recTime = document.getElementById('smartRouteRecTime');
+    const recSpeed = document.getElementById('smartRouteRecSpeed');
+
+    if (recTitle) recTitle.innerHTML = `<i class="bi bi-sign-turn-slight-right-fill text-success me-1"></i>${route.recommended}`;
+    if (recStatus) {
+        recStatus.textContent = route.recStatus;
+        recStatus.className = `badge ${route.recStatus === 'LOW' ? 'bg-success text-white' : 'bg-success-subtle text-success'} fw-bold rounded-pill smaller`;
+    }
+    if (recTime) recTime.textContent = route.recTime;
+    if (recSpeed) recSpeed.textContent = route.recSpeed;
+
+    // Saved time pill
+    const savedTimeEl = document.getElementById('smartRouteSavedTime');
+    if (savedTimeEl) savedTimeEl.textContent = route.savedTime;
+
+    // Alternative Routes Modal
+    const modalTitle = document.getElementById('alternativeRoutesModalLabel');
+    if (modalTitle) modalTitle.innerHTML = `Alternative Routes: ${route.current}`;
+
+    const modalList = document.getElementById('alternativeRoutesList');
+    if (modalList && profile.alternativeRoutes) {
+        modalList.innerHTML = profile.alternativeRoutes.map(item => {
+            if (item.isOriginal) {
+                return `
+                    <div class="col-12">
+                        <div class="p-3 rounded-3 border bg-light route-modal-item opacity-75">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge ${item.badgeClass} px-2 py-1 rounded-pill smaller">${item.rank}</span>
+                                <span class="fw-bold text-danger">${item.time}</span>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1">${item.title}</h6>
+                            <p class="smaller text-muted mb-0">${item.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="col-12">
+                    <div class="p-3 rounded-3 border ${item.btnClass === 'btn-success' ? 'border-success bg-success-subtle bg-opacity-25' : 'bg-light'} route-modal-item">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge ${item.badgeClass} px-2 py-1 rounded-pill smaller">
+                                <i class="bi ${item.btnClass === 'btn-success' ? 'bi-trophy-fill' : 'bi-shuffle'} me-1"></i>${item.rank}
+                            </span>
+                            <span class="fw-bold ${item.btnClass === 'btn-success' ? 'text-success' : 'text-primary'}">${item.time}</span>
+                        </div>
+                        <h6 class="fw-bold text-dark mb-1">${item.title}</h6>
+                        <p class="smaller text-muted mb-2">${item.desc}</p>
+                        <button class="btn btn-sm ${item.btnClass} px-3 rounded-pill" onclick="selectRouteToast('${item.target}')">
+                            <i class="bi bi-check2 me-1"></i>Select This Route
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+}
+
+function updateTrafficMapForCity(city) {
+    const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
+
+    // Update overlay title
+    const overlayTitle = document.getElementById('mapOverlayTitle');
+    if (overlayTitle) {
+        overlayTitle.innerHTML = `<strong>Interactive Traffic Map</strong> &bull; Live telemetry for <strong>${city}</strong> active.`;
+    }
+
+    // Update markers container
+    const markersContainer = document.getElementById('mapMarkersContainer');
+    if (markersContainer && profile.mapSpots) {
+        markersContainer.innerHTML = profile.mapSpots.map(spot => `
+            <div class="map-marker-pin pin-${spot.color}" style="top: ${spot.top}; left: ${spot.left};" data-bs-toggle="tooltip" title="${spot.name}: ${spot.status} (${spot.delay})">
+                <div class="pin-radar"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-label">${spot.name}</div>
+            </div>
+        `).join('');
+
+        // Re-initialize Bootstrap tooltips
+        const tooltipTriggerList = [].slice.call(markersContainer.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el));
+    }
+
+    // Update dynamic SVG corridors
+    const corridorsG = document.getElementById('mapDynamicCorridors');
+    if (corridorsG && profile.mapCorridors) {
+        corridorsG.innerHTML = profile.mapCorridors.map(c => `
+            <path d="${c.d}" stroke="${c.stroke}" stroke-width="${c.width}" stroke-linecap="round" fill="none" filter="url(#${c.filter})" class="${c.cls}" />
+        `).join('');
+    }
+}
+
+function updateCongestionAlertsForCity(city) {
+    const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
+    const alerts = profile.alerts || [];
+
+    // Update alerts container
+    const alertsContainer = document.getElementById('alertsContainer');
+    if (alertsContainer) {
+        alertsContainer.innerHTML = alerts.map((a, i) => {
+            const isHigh = a.severity === 'HIGH' || a.severity === 'CRITICAL';
+            const isMed = a.severity === 'MEDIUM';
+            const alertClass = isHigh ? 'alert-high' : isMed ? 'alert-medium' : 'alert-low';
+            const iconClass = isHigh ? 'bi-exclamation-octagon-fill text-danger' : isMed ? 'bi-exclamation-triangle-fill text-warning-emphasis' : 'bi-check-circle-fill text-success';
+            const badgeClass = isHigh ? 'bg-danger text-white' : isMed ? 'bg-warning text-dark' : 'bg-success text-white';
+
+            return `
+                <div class="alert-feed-item ${alertClass} p-3 rounded-3 mb-3 border position-relative" id="alert-${i + 1}">
+                    <div class="d-flex gap-3">
+                        <div class="alert-icon-box">
+                            <i class="bi ${iconClass} fs-4"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge ${badgeClass} rounded-pill smaller">${a.severity}</span>
+                                <span class="smaller text-muted">${a.timestamp}</span>
+                            </div>
+                            <h6 class="fw-bold text-primary-theme mb-1">${a.title}</h6>
+                            <p class="smaller text-muted mb-0">${a.description}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Update badges
+    const badgeCount = `${alerts.length} Active`;
+    const activeBadge = document.getElementById('activeAlertBadge');
+    if (activeBadge) activeBadge.textContent = badgeCount;
+
+    const sidebarBadge = document.getElementById('sidebarAlertCount');
+    if (sidebarBadge) sidebarBadge.textContent = `${alerts.length}`;
+
+    const navbarCount = document.getElementById('navbarAlertCount');
+    if (navbarCount) navbarCount.textContent = `${alerts.length} New`;
+
+    // Update navbar notification items
+    const navbarList = document.getElementById('navbarNotificationList');
+    if (navbarList) {
+        navbarList.innerHTML = alerts.slice(0, 3).map(a => {
+            const isHigh = a.severity === 'HIGH' || a.severity === 'CRITICAL';
+            const isMed = a.severity === 'MEDIUM';
+            const icon = isHigh ? 'bi-exclamation-octagon-fill text-danger' : isMed ? 'bi-exclamation-triangle-fill text-warning' : 'bi-info-circle-fill text-info';
+            return `
+                <a href="#alerts-section" class="dropdown-item d-flex gap-2 p-2 rounded-2">
+                    <i class="bi ${icon} fs-5"></i>
+                    <div>
+                        <div class="fw-semibold small">${a.title}</div>
+                        <div class="text-muted smaller">${a.timestamp}</div>
+                    </div>
+                </a>
+            `;
+        }).join('');
+    }
+}
+
+function updateHistoricalTableForCity(city) {
+    const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
+    const locFilter = document.getElementById('tableFilterLocation');
+    if (locFilter && profile.locations) {
+        locFilter.innerHTML = '<option value="ALL">All Locations</option>' +
+            profile.locations.map(loc => `<option value="${loc}">${loc}</option>`).join('');
+    }
+
+    // Filter historical data to this city
+    currentTableData = HISTORICAL_DATA_STORE.filter(item => !item.city || item.city === city);
+    currentPage = 1;
+    renderTableRows();
+}
+
+function syncCityWithBackend(city) {
+    // If backend is live, try fetching latest city summary
+    fetch(`${API_BASE_URL}/api/city/${encodeURIComponent(city)}/summary`)
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+            if (data && data.stats) {
+                const statTraffic = document.getElementById('statCurrentTraffic');
+                const statSpeed = document.getElementById('statAvgSpeed');
+                const statSpeedStatus = document.getElementById('statSpeedStatus');
+                if (statTraffic && data.stats.volume) statTraffic.innerHTML = `${data.stats.volume} <span class="stat-unit">vehicles/hr</span>`;
+                if (statSpeed && data.stats.speed) statSpeed.innerHTML = `${data.stats.speed}`;
+                if (statSpeedStatus && data.stats.speedTrend) statSpeedStatus.innerHTML = `<i class="bi bi-speedometer me-1"></i>${data.stats.speedTrend}`;
+            }
+        })
+        .catch(() => {});
 }
 
 function refreshLiveRoadStatus() {
@@ -758,11 +1519,13 @@ function initHistoricalTable() {
 }
 
 function handleTableFilter() {
+    const city = document.getElementById('citySelector')?.value || 'Chennai';
     const searchTerm = (document.getElementById('tableSearchInput')?.value || '').toLowerCase();
     const locValue = document.getElementById('tableFilterLocation')?.value || 'ALL';
     const congValue = document.getElementById('tableFilterCongestion')?.value || 'ALL';
 
     currentTableData = HISTORICAL_DATA_STORE.filter(item => {
+        const matchesCity = !item.city || item.city === city;
         const matchesSearch = 
             item.date.toLowerCase().includes(searchTerm) ||
             item.time.toLowerCase().includes(searchTerm) ||
@@ -773,7 +1536,7 @@ function handleTableFilter() {
         const matchesLoc = (locValue === 'ALL') || (item.location.toLowerCase().includes(locValue.toLowerCase()));
         const matchesCong = (congValue === 'ALL') || (item.congestion === congValue);
 
-        return matchesSearch && matchesLoc && matchesCong;
+        return matchesCity && matchesSearch && matchesLoc && matchesCong;
     });
 
     currentPage = 1;
@@ -881,12 +1644,13 @@ function resetTableFilters() {
     const searchInput = document.getElementById('tableSearchInput');
     const locFilter = document.getElementById('tableFilterLocation');
     const congFilter = document.getElementById('tableFilterCongestion');
+    const city = document.getElementById('citySelector')?.value || 'Chennai';
 
     if (searchInput) searchInput.value = '';
     if (locFilter) locFilter.value = 'ALL';
     if (congFilter) congFilter.value = 'ALL';
 
-    currentTableData = [...HISTORICAL_DATA_STORE];
+    currentTableData = HISTORICAL_DATA_STORE.filter(item => !item.city || item.city === city);
     currentPage = 1;
     renderTableRows();
     showGenericToast('Historical table filters reset.');
@@ -957,7 +1721,9 @@ function simulateNewAlert() {
     const alertsContainer = document.getElementById('alertsContainer');
     if (!alertsContainer) return;
 
-    const sampleLocations = ['Guindy Flyover', 'Koyambedu Hub', 'Velachery Bypass', 'Poonamallee High Rd'];
+    const city = document.getElementById('citySelector')?.value || 'Chennai';
+    const profile = CITY_PROFILES[city] || CITY_PROFILES['Chennai'];
+    const sampleLocations = profile.locations || ['Central Flyover', 'Ring Road Bypass', 'Tech Corridor'];
     const randomLoc = sampleLocations[Math.floor(Math.random() * sampleLocations.length)];
     
     const newAlertHtml = `
@@ -972,14 +1738,14 @@ function simulateNewAlert() {
                         <span class="smaller text-muted">Just now</span>
                     </div>
                     <h6 class="fw-bold text-primary-theme mb-1">Sudden Queue Surge at ${randomLoc}</h6>
-                    <p class="smaller text-muted mb-0">Vehicle volume spiked abruptly. Rerouting algorithms calculating alternatives.</p>
+                    <p class="smaller text-muted mb-0">Vehicle volume spiked abruptly in ${city}. Dynamic rerouting algorithms calculating alternatives.</p>
                 </div>
             </div>
         </div>
     `;
 
     alertsContainer.insertAdjacentHTML('afterbegin', newAlertHtml);
-    showGenericToast(`New live alert received for ${randomLoc}!`);
+    showGenericToast(`New live alert received for ${randomLoc} (${city})!`);
 }
 
 /* ==========================================================================
@@ -1041,18 +1807,114 @@ function initMobileSidebar() {
     if (backdrop) backdrop.addEventListener('click', closeSidebar);
 }
 
-function initNavigationHighlighting() {
-    const navLinks = document.querySelectorAll('.sidebar-nav .nav-link:not([data-bs-toggle])');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            navLinks.forEach(l => l.classList.remove('active'));
-            this.classList.add('active');
+/* ==========================================================================
+   Multi-Page SPA Router & Feature View Navigation
+   ========================================================================== */
+const PAGE_CONFIG = {
+    'dashboard': { title: 'Dashboard', id: 'page-dashboard' },
+    'prediction': { title: 'AI Traffic Prediction', id: 'page-prediction' },
+    'classification': { title: 'Traffic Classification', id: 'page-classification' },
+    'analytics': { title: 'Traffic Analytics', id: 'page-analytics' },
+    'junction-analysis': { title: 'Junction Analysis', id: 'page-junction-analysis' },
+    'vehicle-breakdown': { title: 'Vehicle Breakdown', id: 'page-vehicle-breakdown' },
+    'overview': { title: 'Live Road Status', id: 'page-overview' },
+    'map': { title: 'Traffic Map', id: 'page-map' },
+    'alerts': { title: 'Congestion Alerts', id: 'page-alerts' },
+    'routes': { title: 'Route Recommendation', id: 'page-routes' },
+    'historical': { title: 'Historical Data', id: 'page-historical' },
+    'settings': { title: 'Settings', id: 'page-settings' }
+};
 
-            // Close sidebar on mobile after clicking link
-            if (window.innerWidth < 992) {
-                document.getElementById('appSidebar')?.classList.remove('show');
-                document.getElementById('sidebarBackdrop')?.classList.remove('show');
+function navigateToPage(pageKey, updateHash = true) {
+    if (!PAGE_CONFIG[pageKey]) {
+        // Fallback for aliases or fragment variations
+        const cleanKey = String(pageKey).replace(/^(#\/|#)/, '').replace(/-section$/, '');
+        pageKey = PAGE_CONFIG[cleanKey] ? cleanKey : 'dashboard';
+    }
+
+    // Hide all feature pages
+    document.querySelectorAll('.feature-page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    // Show target page
+    const targetEl = document.getElementById(PAGE_CONFIG[pageKey].id);
+    if (targetEl) {
+        targetEl.classList.add('active');
+    }
+
+    // Update active state in sidebar nav
+    document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-nav') === pageKey) {
+            link.classList.add('active');
+        }
+    });
+
+    // Update topbar title
+    const topbarTitle = document.querySelector('.topbar-title');
+    if (topbarTitle) {
+        topbarTitle.textContent = pageKey === 'dashboard'
+            ? 'Traffic Prediction Dashboard'
+            : PAGE_CONFIG[pageKey].title;
+    }
+
+    // Update URL hash
+    if (updateHash) {
+        window.location.hash = '/' + pageKey;
+    }
+
+    // Scroll smoothly to top of main content
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    // Trigger resize event for Chart.js canvases in newly shown views
+    setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+        if (pageKey === 'analytics' && typeof trafficForecastChart !== 'undefined' && trafficForecastChart) {
+            trafficForecastChart.resize();
+        }
+    }, 60);
+}
+
+// Make navigateToPage globally accessible
+window.navigateToPage = navigateToPage;
+
+function initPageRouter() {
+    // Intercept clicks on any element with data-nav
+    document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', function(e) {
+            const pageKey = this.getAttribute('data-nav');
+            if (pageKey && PAGE_CONFIG[pageKey]) {
+                e.preventDefault();
+                navigateToPage(pageKey);
+                // Close mobile sidebar if open
+                if (window.innerWidth < 992) {
+                    document.getElementById('appSidebar')?.classList.remove('show');
+                    document.getElementById('sidebarBackdrop')?.classList.remove('show');
+                }
             }
         });
     });
+
+    // Listen for hash changes (browser back/forward buttons or anchor clicks)
+    window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+        if (hash) {
+            const cleanKey = hash.replace(/-section$/, '');
+            if (PAGE_CONFIG[cleanKey]) {
+                navigateToPage(cleanKey, false);
+            }
+        }
+    });
+
+    // Handle initial route on page load from current window.location.hash
+    const initialHash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+    if (initialHash) {
+        const cleanKey = initialHash.replace(/-section$/, '');
+        if (PAGE_CONFIG[cleanKey]) {
+            navigateToPage(cleanKey, false);
+            return;
+        }
+    }
+    navigateToPage('dashboard', false);
 }

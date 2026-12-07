@@ -5,6 +5,7 @@ SmartTraffic AI - Pydantic Schemas
 """
 
 from typing import List, Optional, Dict, Any
+# pyrefly: ignore[missing-import]
 from pydantic import BaseModel, Field
 
 class PredictionRequest(BaseModel):
